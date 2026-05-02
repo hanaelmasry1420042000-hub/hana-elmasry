@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة العلوم التفاعلية - الصف الرابع الابتدائي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --secondary: #764ba2;
+            --accent: #f093fb;
+            --success: #00c9a7;
+            --warning: #ffb347;
+            --danger: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #2d3436;
+            --border-radius: 20px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            overflow-y: auto;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* ==================== HEADER ==================== */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            border-bottom: 3px solid var(--primary);
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-100%); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header h1 {
+            font-size: 48px;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .header p {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .btn-back {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: var(--transition);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-back:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6);
+        }
+
+        /* ==================== GLOBAL TESTS ==================== */
+        .global-tests {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            padding: 40px 20px;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(30px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .test-btn {
+            padding: 18px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 50px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .test-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: left 0.5s;
+        }
+
+        .test-btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-pre {
+            background: linear-gradient(135deg, #f5576c, #f093fb);
+        }
+
+        .btn-post {
+            background: linear-gradient(135deg, #00c9a7, #4facfe);
+        }
+
+        .test-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* ==================== LESSONS GRID ==================== */
+        .lessons-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .lessons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: scaleIn 0.6s ease-out both;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .lesson-card:nth-child(1) { animation-delay: 0.1s; }
+        .lesson-card:nth-child(2) { animation-delay: 0.2s; }
+        .lesson-card:nth-child(3) { animation-delay: 0.3s; }
+        .lesson-card:nth-child(4) { animation-delay: 0.4s; }
+        .lesson-card:nth-child(5) { animation-delay: 0.5s; }
+        .lesson-card:nth-child(6) { animation-delay: 0.6s; }
+
+        .lesson-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .lesson-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .lesson-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .lesson-icon {
+            font-size: 60px;
+            margin-bottom: 15px;
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .lesson-card h3 {
+            font-size: 26px;
+            color: var(--dark);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .lesson-card p {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .open-btn {
+            display: inline-block;
+            padding: 10px 25px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .open-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* ==================== FULLSCREEN MODAL ==================== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease-out;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            padding-top: 20px;
+        }
+
+       .modal-content {
+    width: 100%;
+    height: 100%;
+    background: white;
+
+    border-radius: 0;
+    margin: 0;
+
+    overflow-y: auto; /* مهم جدًا */
+    padding: 20px;
+}
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* ==================== MODAL HEADER ==================== */
+        .modal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px 30px;
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .modal-header h2 {
+            font-size: 36px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            font-size: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: rotate(90deg);
+        }
+
+        /* ==================== MODAL BODY ==================== */
+        .modal-body {
+            padding: 40px 30px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .section:nth-child(1) { animation-delay: 0.1s; }
+        .section:nth-child(2) { animation-delay: 0.3s; }
+        .section:nth-child(3) { animation-delay: 0.5s; }
+
+        .section-title {
+            font-size: 28px;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 3px solid var(--primary);
+            padding-bottom: 10px;
+        }
+
+        .section-content {
+            font-size: 18px;
+            line-height: 2;
+            color: #555;
+            white-space: pre-line;
+        }
+
+        /* ==================== QUIZ STYLES ==================== */
+        .quiz-container {
+            background: linear-gradient(135deg, #f0f7ff, #f5f0ff);
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-left: 5px solid var(--primary);
+        }
+
+        .quiz-question {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 15px;
+        }
+
+        .quiz-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #eee;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quiz-option:hover {
+            border-color: var(--primary);
+            background: #f9f9f9;
+        }
+
+        .quiz-option input[type="radio"] {
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .quiz-option label {
+            cursor: pointer;
+            flex: 1;
+            margin: 0;
+        }
+
+        .check-btn {
+            display: block;
+            margin: 30px auto;
+            padding: 15px 50px;
+            background: linear-gradient(135deg, var(--success), #4facfe);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 10px 30px rgba(0, 201, 167, 0.4);
+        }
+
+        .check-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0, 201, 167, 0.6);
+        }
+
+        .check-btn:active {
+            transform: scale(0.95);
+        }
+
+        .result-message {
+            text-align: center;
+            font-size: 20px;
+            font-weight: 700;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateX(-20px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .result-success {
+            background: #d4edda;
+            color: #155724;
+            border: 2px solid #28a745;
+        }
+
+        .result-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 2px solid #f5c6cb;
+        }
+
+        /* ==================== SCROLLBAR ==================== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .header h1 { font-size: 36px; }
+            .modal-header h2 { font-size: 24px; }
+            .section-title { font-size: 22px; }
+            .section-content { font-size: 16px; }
+            .modal-body { padding: 20px; }
+            .lessons-grid { grid-template-columns: 1fr; }
+        }
+        .lesson-icon {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+    margin: 0 auto 15px;
+}
+.lesson-content {
+    display: flex;
+    flex-direction: row-reverse; /* يخلي الصورة شمال */
+    align-items: flex-start;
+    gap: 25px;
+}
+
+.lesson-img {
+    width: 320px;
+    border-radius: 15px;
+    border: 3px solid #4CAF50;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    animation: float 2s infinite ease-in-out;
+}
+
+.lesson-text {
+    flex: 1;
+    line-height: 1.8;
+    font-size: 16px;
+}
+
+/* حركة خفيفة */
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+    100% { transform: translateY(0); }
+}
+.lesson-content {
+    display: flex;
+    flex-direction: row-reverse; /* الصورة شمال */
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.lesson-img {
+    width: 500px; /* كبرناها */
+    border-radius: 20px;
+    border: 4px solid #4CAF50;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+/* تكبر عند المرور */
+.lesson-img:hover {
+    transform: scale(1.05);
+}
+
+.lesson-text {
+    flex: 1;
+    line-height: 1.9;
+    font-size: 17px;
+}
+
+/* عنوان الدروس */
+.lesson-text h3 {
+    color: #2e7d32;
+    margin-top: 10px;
+}
+
+/* بوكس المثال */
+.example-box {
+    background: #f1f8e9;
+    border-right: 5px solid #8bc34a;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+}
+.lesson-content {
+    display: flex;
+    flex-direction: row-reverse; /* الصورة شمال */
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.lesson-img {
+    width: 500px; /* أكبر شوية */
+    border-radius: 20px;
+    border: 4px solid #ff9800;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+/* تكبير عند المرور */
+.lesson-img:hover {
+    transform: scale(1.07);
+}
+
+.lesson-text {
+    flex: 1;
+    line-height: 2;
+    font-size: 17px;
+}
+
+/* عناوين */
+.lesson-text h3 {
+    color: #ff6f00;
+}
+
+/* قائمة الطاقة */
+.energy-list li {
+    margin-bottom: 8px;
+}
+
+/* بوكس المعلومة */
+.important-box {
+    background: #fff3e0;
+    border-right: 6px solid #ff9800;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 12px;
+    font-weight: bold;
+}
+.lesson-content {
+    display: flex;
+    flex-direction: row-reverse; /* الصورة شمال */
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.lesson-img {
+    width: 500px;
+    border-radius: 20px;
+    border: 4px solid #2196f3;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.lesson-img:hover {
+    transform: scale(1.07);
+}
+
+.lesson-text {
+    flex: 1;
+    line-height: 2;
+    font-size: 17px;
+}
+
+.lesson-text h3 {
+    color: #1565c0;
+}
+
+/* قائمة الحالات */
+.matter-list li {
+    margin-bottom: 8px;
+}
+
+/* بوكس فيزيائي */
+.physical-box {
+    background: #e3f2fd;
+    border-right: 6px solid #2196f3;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 12px;
+}
+
+/* بوكس كيميائي */
+.chemical-box {
+    background: #ffebee;
+    border-right: 6px solid #f44336;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 12px;
+}
+.lesson-content {
+    display: flex;
+    flex-direction: row-reverse; /* الصورة شمال */
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.lesson-img {
+    width: 500px;
+    border-radius: 20px;
+    border: 4px solid #4caf50;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.lesson-img:hover {
+    transform: scale(1.07);
+}
+
+.lesson-text {
+    flex: 1;
+    line-height: 2;
+    font-size: 17px;
+}
+
+.lesson-text h3 {
+    color: #2e7d32;
+}
+
+/* قائمة */
+.living-list li {
+    margin-bottom: 8px;
+}
+
+/* بوكس السلسلة */
+.chain-box {
+    background: #e8f5e9;
+    border-right: 6px solid #4caf50;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 12px;
+    font-size: 18px;
+    text-align: center;
+}
+.lesson-content {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+.lesson-img {
+    width:500px;
+    border-radius: 20px;
+    border: 4px solid #1976d2;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+    transition: 0.3s;
+}
+
+.lesson-img:hover {
+    transform: scale(1.07);
+}
+
+.lesson-text {
+    flex: 1;
+    line-height: 2;
+    font-size: 17px;
+}
+
+.lesson-text h3 {
+    color: #0d47a1;
+}
+
+/* قائمة */
+.earth-list li {
+    margin-bottom: 8px;
+}
+
+/* بوكس القمر */
+.moon-box {
+    background: #e3f2fd;
+    border-right: 6px solid #1976d2;
+    padding: 12px;
+    margin: 15px 0;
+    border-radius: 12px;
+}
+    </style>
+</head>
+<body>
+
+<!-- ==================== HEADER ==================== -->
+<div class="header">
+    <h1>🎓 منصة العلوم التفاعلية</h1>
+    <p>الصف الرابع الابتدائي - منهج متكامل</p>
+    <a href="index.html" class="btn-back">← الرجوع للرئيسية</a>
+</div>
+
+<!-- ==================== GLOBAL TESTS ==================== -->
+<div class="global-tests">
+    <a href="pre-primary.html" class="test-btn btn-pre">📝 الاختبار القبلي</a>
+    <a href="post-primary.html" class="test-btn btn-post">✅ الاختبار البعدي</a>
+</div>
+
+<!-- ==================== LESSONS GRID ==================== -->
+<div class="lessons-container">
+    <div class="lessons-grid">
+        <div class="lesson-card" onclick="openLesson('l1')">
+           <img src="images/lesson1.jpeg" class="lesson-icon">
+            <h3>مفهوم النظام</h3>
+            <p>تعرف على أساسيات الأنظمة ومكوناتها</p>
+            <button class="open-btn">افتح الدرس →</button>
+        </div>
+
+        <div class="lesson-card" onclick="openLesson('l2')">
+           <img src="images/lesson2.jpeg" class="lesson-icon">
+            <h3>أجهزة جسم الإنسان</h3>
+            <p>استكشف الأجهزة المختلفة وتكاملها</p>
+            <button class="open-btn">افتح الدرس →</button>
+        </div>
+
+        <div class="lesson-card" onclick="openLesson('energy')">
+           <img src="images/lesson3.jpeg" class="lesson-icon">
+            <h3>الطاقة</h3>
+            <p>فهم أنواع الطاقة وتحولاتها</p>
+            <button class="open-btn">افتح الدرس →</button>
+        </div>
+
+        <div class="lesson-card" onclick="openLesson('matter')">
+          <img src="images/lesson4.jpeg" class="lesson-icon">
+            <h3>المادة</h3>
+            <p>حالات المادة والتغيرات الفيزيائية</p>
+            <button class="open-btn">افتح الدرس →</button>
+        </div>
+
+        <div class="lesson-card" onclick="openLesson('life')">
+           <img src="images/lesson5.jpeg" class="lesson-icon">
+            <h3>الكائنات الحية</h3>
+            <p>خصائص الكائنات والسلسلة الغذائية</p>
+            <button class="open-btn">افتح الدرس →</button>
+        </div>
+
+        <div class="lesson-card" onclick="openLesson('space')">
+           <img src="images/lesson6.jpeg" class="lesson-icon">
+            <h3>الأرض والفضاء</h3>
+            <p>مكونات الأرض والأجرام السماوية</p>
+            <button class="open-btn">افتح الدرس →</button>
+        </div>
+    </div>
+</div>
+
+<!-- ==================== FULLSCREEN MODAL ==================== -->
+<div class="modal-overlay" id="lessonModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2 id="modalTitle">اسم الدرس</h2>
+            <button class="close-btn" onclick="closeLesson()">✕</button>
+        </div>
+        <div class="modal-body">
+            <div class="section">
+                <h3 class="section-title">🎯 أهداف الدرس</h3>
+                <div id="objectivesContent" class="section-content"></div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">📚 شرح الدرس</h3>
+                <div id="explanationContent" class="section-content"></div>
+            </div>
+
+            <div class="section">
+                <h3 class="section-title">🎮 الأنشطة والتمارين</h3>
+                <div id="activityContent"></div>
+                <div id="resultMessage"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const lessonsData = {
+        l1: {
+            title: 'مفهوم النظام',
+            objectives: `✓ أن يتعرف الطالب على مفهوم النظام
+✓ أن يحدد الطالب مكونات النظام (مدخلات، عمليات، مخرجات)
+✓ أن يعطي الطالب أمثلة على الأنظمة في حياته
+✓ أن يربط بين النظام والتطبيقات في الحياة اليومية
+✓ أن يوضح أهمية الأنظمة في تنظيم حياتنا`,
+           explanation: `
+<div class="lesson-content">
+
+    <img src="images/النظام2.jpeg" class="lesson-img">
+
+    <div class="lesson-text">
+        <p>
+        النظام هو: مجموعة من الأجزاء المرتبطة مع بعض، كل جزء له وظيفة، وكلهم بيشتغلوا مع بعض علشان يحققوا هدف معين.
+        </p>
+
+        <p>💡 مثال بسيط:</p>
+        <ul>
+            <li>الساعة ⏰ ← فيها تروس + عقارب ← كلهم مع بعض بيحددوا الوقت</li>
+            <li>جسم الإنسان ← أجهزة مختلفة ← كل جهاز له دور</li>
+        </ul>
+
+        <p>🔹 مكونات أي نظام:</p>
+
+        <p><b>1️⃣ المدخلات (Input):</b></p>
+        <ul>
+            <li>الأكل لجسم الإنسان</li>
+            <li>البنزين للسيارة</li>
+            <li>الهواء للتنفس</li>
+        </ul>
+
+        <p><b>2️⃣ العمليات (Process):</b></p>
+        <ul>
+            <li>الهضم في المعدة</li>
+            <li>احتراق البنزين في العربية</li>
+            <li>التنفس في الرئة</li>
+        </ul>
+
+        <p><b>3️⃣ المخرجات (Output):</b></p>
+        <ul>
+            <li>طاقة في الجسم</li>
+            <li>حركة العربية</li>
+            <li>ثاني أكسيد الكربون</li>
+        </ul>
+    </div>
+
+</div>
+`,
+            quizzes: [
+                {
+                    question: 'ما هو ناتج نظام السيارة؟',
+                    options: ['البنزين', 'الحركة', 'المحرك'],
+                    correct: 1
+                },
+                {
+                    question: 'ما هي مدخلات جسم الإنسان؟',
+                    options: ['الأكل', 'الحركة', 'التفكير'],
+                    correct: 0
+                }
+            ]
+        },
+        l2: {
+            title: 'أجهزة جسم الإنسان',
+            objectives: `✓ أن يتعرف الطالب على الجهاز العصبي
+✓ أن يفهم وظيفة الجهاز الدوري
+✓ أن يعرف أهمية الجهاز التنفسي
+✓ أن يوضح تكامل الأجهزة مع بعضها
+✓ أن يطبق أمثلة من حياته اليومية`,
+         explanation: `
+<div class="lesson-content">
+
+    <img src="images/اجهزة.jpeg" class="lesson-img">
+
+    <div class="lesson-text">
+
+        <h3>🧠 أولاً: الجهاز العصبي</h3>
+        <p><b>وظيفته:</b> التحكم في الجسم، التفكير، الإحساس</p>
+        <p><b>مكوناته:</b> المخ، الحبل الشوكي، الأعصاب</p>
+
+        <div class="example-box">
+            💡 مثال: لما تلمسي حاجة سخنة 🔥  
+            → الأعصاب تبعت إشارة للمخ  
+            → المخ يأمر إيدك تبعد بسرعة
+        </div>
+
+        <h3>❤️ ثانياً: الجهاز الدوري</h3>
+        <p><b>وظيفته:</b> نقل الدم وتوصيل الأكسجين والغذاء</p>
+        <p><b>مكوناته:</b> القلب، الأوعية الدموية، الدم</p>
+
+        <div class="example-box">
+            💡 مثال: لما تجري 🏃‍♀️  
+            → القلب يدق أسرع  
+            → يوصل أكسجين أكتر
+        </div>
+
+        <h3>🌬️ ثالثاً: الجهاز التنفسي</h3>
+        <p><b>وظيفته:</b> إدخال الأكسجين وإخراج ثاني أكسيد الكربون</p>
+        <p><b>مكوناته:</b> الأنف، القصبة الهوائية، الرئتين</p>
+
+        <h3>🔗 تكامل الأجهزة مع بعض</h3>
+        <ul>
+            <li>الجهاز التنفسي → يدخل الأكسجين</li>
+            <li>الجهاز الدوري → ينقله للجسم</li>
+            <li>الجهاز العصبي → ينظم العملية</li>
+        </ul>
+
+    </div>
+
+</div>
+`,
+            quizzes: [
+                {
+                    question: 'الجهاز العصبي مسئول عن التفكير',
+                    options: ['صح', 'خطأ'],
+                    correct: 0
+                },
+                {
+                    question: 'القلب يضخ الدم في الجسم',
+                    options: ['صح', 'خطأ'],
+                    correct: 0
+                }
+            ]
+        },
+        energy: {
+            title: 'الطاقة',
+            objectives: `✓ أن يتعرف الطالب على مفهوم الطاقة
+✓ أن يميز بين أنواع الطاقة المختلفة
+✓ أن يفهم تحولات الطاقة
+✓ أن يذكر أمثلة من الحياة
+✓ أن يوضح أهمية الطاقة في حياتنا`,
+         explanation: `
+<div class="lesson-content">
+
+    <img src="images/الطاقة.jpeg" class="lesson-img">
+
+    <div class="lesson-text">
+
+        <h3>🔹 يعني إيه طاقة؟</h3>
+        <p>الطاقة هي: <b>القدرة على إحداث حركة أو تغيير</b></p>
+
+        <h3>🔹 أنواع الطاقة:</h3>
+
+        <ul class="energy-list">
+            <li>🔥 <b>طاقة حرارية:</b> موجودة في النار والشمس وبتدينا دفء</li>
+            <li>💡 <b>طاقة ضوئية:</b> من الشمس أو المصباح وبنشوف بيها</li>
+            <li>⚡ <b>طاقة كهربائية:</b> بتشغل الأجهزة زي التليفزيون والمروحة</li>
+            <li>🍎 <b>طاقة كيميائية:</b> في الأكل والجسم بيحولها لطاقة</li>
+            <li>🏃 <b>طاقة حركية:</b> ناتجة عن الحركة زي الجري أو ركوب العجلة</li>
+        </ul>
+
+        <div class="important-box">
+            🟢 <b>معلومة مهمة:</b>  
+            الطاقة لا تفنى ولا تُستحدث ولكن تتحول من شكل لآخر
+        </div>
+
+        <h3>🔹 أمثلة على تحولات الطاقة:</h3>
+
+        <ul>
+            <li>💡 المصباح: كهرباء ⚡ → ضوء 💡 + حرارة 🔥</li>
+            <li>🚗 السيارة: بنزين → حركة</li>
+            <li>🧍 الإنسان: أكل → حركة</li>
+        </ul>
+
+    </div>
+
+</div>
+`  ,
+            quizzes: [
+                {
+                    question: 'الطاقة هي القدرة على إحداث تغيير',
+                    options: ['صح', 'خطأ'],
+                    correct: 0
+                },
+                {
+                    question: 'الطاقة لا تتحول من شكل لآخر',
+                    options: ['صح', 'خطأ'],
+                    correct: 1
+                }
+            ]
+        },
+        matter: {
+            title: 'المادة',
+            objectives: `✓ أن يتعرف الطالب على مفهوم المادة
+✓ أن يميز بين حالات المادة
+✓ أن يحدد خواص المادة
+✓ أن يفرق بين التغير الفيزيائي والكيميائي
+✓ أن يطبق أمثلة من حياته اليومية`,
+           explanation: `
+<div class="lesson-content">
+
+    <img src="images/المادة.jpeg" class="lesson-img">
+
+    <div class="lesson-text">
+
+        <h3>🔹 يعني إيه مادة؟</h3>
+        <p>أي شيء:</p>
+        <ul>
+            <li>✔ له كتلة</li>
+            <li>✔ ويشغل مكان</li>
+        </ul>
+
+        <h3>🔹 حالات المادة:</h3>
+
+        <ul class="matter-list">
+            <li>🧱 <b>الحالة الصلبة:</b> شكل ثابت، حجم ثابت (الحديد – الخشب)</li>
+            <li>💧 <b>الحالة السائلة:</b> حجم ثابت، شكل غير ثابت (الماء)</li>
+            <li>🌫️ <b>الحالة الغازية:</b> لا شكل ولا حجم ثابت (الهواء)</li>
+        </ul>
+
+        <h3>🔹 خواص المادة:</h3>
+        <ul>
+            <li>اللون</li>
+            <li>الشكل</li>
+            <li>الكتلة</li>
+            <li>الحجم</li>
+        </ul>
+
+        <h3>🔹 التغيرات في المادة:</h3>
+
+        <div class="physical-box">
+            🔸 <b>تغير فيزيائي:</b> لا تتغير المادة نفسها  
+            <ul>
+                <li>ذوبان الثلج</li>
+                <li>تقطيع الورق</li>
+            </ul>
+        </div>
+
+        <div class="chemical-box">
+            🔸 <b>تغير كيميائي:</b> ينتج مادة جديدة  
+            <ul>
+                <li>احتراق الخشب</li>
+                <li>صدأ الحديد</li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+`,
+            quizzes: [
+                {
+                    question: 'الماء حالة صلبة',
+                    options: ['صح', 'خطأ'],
+                    correct: 1
+                },
+                {
+                    question: 'الهواء ليس له شكل ثابت',
+                    options: ['صح', 'خطأ'],
+                    correct: 0
+                }
+            ]
+        },
+        life: {
+            title: 'الكائنات الحية',
+            objectives: `✓ أن يتعرف الطالب على خصائص الكائنات الحية
+✓ أن يميز بين أنواع الكائنات
+✓ أن يفهم السلسلة الغذائية
+✓ أن يدرك أهمية الغذاء للكائنات الحية
+✓ أن يربط بين الكائنات والبيئة`,
+           explanation: `
+<div class="lesson-content">
+
+    <img src="images/الكائنات الحية.jpeg" class="lesson-img">
+
+    <div class="lesson-text">
+
+        <h3>🔹 خصائص الكائنات الحية:</h3>
+        <ul>
+            <li>✔ يتنفس</li>
+            <li>✔ يتحرك</li>
+            <li>✔ ينمو</li>
+            <li>✔ يتكاثر</li>
+            <li>✔ يحتاج غذاء</li>
+        </ul>
+
+        <h3>🔹 تصنيف الكائنات الحية:</h3>
+        <ul class="living-list">
+            <li>🌱 <b>نباتات:</b> تصنع غذاءها بنفسها</li>
+            <li>🐅 <b>حيوانات:</b> تعتمد على غيرها</li>
+            <li>🦠 <b>كائنات دقيقة:</b> لا تُرى بالعين</li>
+        </ul>
+
+        <h3>🔹 السلسلة الغذائية:</h3>
+
+        <div class="chain-box">
+            🌱 نبات → 🐇 أرنب → 🦊 ثعلب
+        </div>
+
+        <h3>🔹 مكونات السلسلة:</h3>
+        <ul>
+            <li><b>المنتج:</b> النبات (يصنع غذاءه من الشمس)</li>
+            <li><b>المستهلك الأول:</b> الحيوان العاشب (يأكل النبات)</li>
+            <li><b>المستهلك الثاني:</b> الحيوان المفترس (يأكل الحيوان العاشب)</li>
+        </ul>
+
+    </div>
+
+</div>
+`,
+            quizzes: [
+                {
+                    question: 'النبات يصنع غذاءه بنفسه',
+                    options: ['صح', 'خطأ'],
+                    correct: 0
+                },
+                {
+                    question: 'الأرنب مفترس',
+                    options: ['صح', 'خطأ'],
+                    correct: 1
+                }
+            ]
+        },
+        space: {
+            title: 'الأرض والفضاء',
+            objectives: `✓ أن يتعرف الطالب على مكونات كوكب الأرض
+✓ أن يفهم دور الشمس
+✓ أن يتعرف على القمر
+✓ أن يميز أطوار القمر
+✓ أن يربط بين الأرض والفضاء`,
+       explanation: `
+<div class="lesson-content">
+
+    <img src="images/الارض.jpeg" class="lesson-img">
+
+    <div class="lesson-text">
+
+        <h3>🌍 كوكب الأرض:</h3>
+        <p><b>مكونات الأرض:</b></p>
+        <ul class="earth-list">
+            <li>💧 ماء (المحيطات والبحار والأنهار)</li>
+            <li>🏜️ يابسة (القارات والجزر)</li>
+            <li>🌬️ هواء (الغلاف الجوي)</li>
+        </ul>
+
+        <h3>☀️ الشمس:</h3>
+        <ul>
+            <li>مصدر الطاقة الرئيسي</li>
+            <li>تعطينا الضوء والحرارة</li>
+            <li>تؤثر على الحياة على الأرض</li>
+        </ul>
+
+        <h3>🌙 القمر:</h3>
+        <ul>
+            <li>يعكس ضوء الشمس</li>
+            <li>يدور حول الأرض</li>
+            <li>يؤثر على المد والجزر</li>
+        </ul>
+
+        <div class="moon-box">
+            <h3>🔹 أطوار القمر:</h3>
+            <ul>
+                <li>🌙 هلال: نرى جزء صغير من القمر</li>
+                <li>🌕 بدر: نرى القمر كاملاً</li>
+                <li>🌑 محاق: لا نرى القمر</li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+ `,
+            quizzes: [
+                {
+                    question: 'الشمس مصدر الضوء',
+                    options: ['صح', 'خطأ'],
+                    correct: 0
+                },
+                {
+                    question: 'القمر يضيء من نفسه',
+                    options: ['صح', 'خطأ'],
+                    correct: 1
+                }
+            ]
+        }
+    };
+
+    function openLesson(id) {
+        const lesson = lessonsData[id];
+        document.getElementById('modalTitle').innerText = lesson.title;
+        document.getElementById('objectivesContent').innerText = lesson.objectives;
+        document.getElementById('explanationContent').innerHTML = lesson.explanation;
+        
+        // Generate quiz HTML
+        let quizHTML = '';
+        lesson.quizzes.forEach((quiz, index) => {
+            quizHTML += `
+                <div class="quiz-container">
+                    <div class="quiz-question">${index + 1}. ${quiz.question}</div>
+                    <div class="quiz-options">
+            `;
+            quiz.options.forEach((option, optIndex) => {
+                quizHTML += `
+                    <div class="quiz-option">
+                        <input type="radio" id="q${id}_${index}_${optIndex}" name="q${id}_${index}" value="${optIndex}">
+                        <label for="q${id}_${index}_${optIndex}">${option}</label>
+                    </div>
+                `;
+            });
+            quizHTML += `
+                    </div>
+                </div>
+            `;
+        });
+        quizHTML += `<button class="check-btn" onclick="checkQuiz('${id}')">✔ تحقق من الإجابات</button>`;
+        
+        document.getElementById('activityContent').innerHTML = quizHTML;
+        document.getElementById('resultMessage').innerHTML = '';
+        
+        document.getElementById('lessonModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeLesson() {
+        document.getElementById('lessonModal').classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    function checkQuiz(lessonId) {
+        const lesson = lessonsData[lessonId];
+        let score = 0;
+        let total = lesson.quizzes.length;
+
+        lesson.quizzes.forEach((quiz, index) => {
+            const selected = document.querySelector(`input[name="q${lessonId}_${index}"]:checked`);
+            if (selected && parseInt(selected.value) === quiz.correct) {
+                score++;
+            }
+        });
+
+        const resultDiv = document.getElementById('resultMessage');
+        const percentage = Math.round((score / total) * 100);
+
+        if (score === total) {
+            resultDiv.innerHTML = `<div class="result-message result-success">🏆 ممتاز! درجتك ${score}/${total} (${percentage}%)</div>`;
+        } else if (score >= total / 2) {
+            resultDiv.innerHTML = `<div class="result-message result-success">👍 جيد! درجتك ${score}/${total} (${percentage}%)</div>`;
+        } else {
+            resultDiv.innerHTML = `<div class="result-message result-error">❌ حاول مرة أخرى! درجتك ${score}/${total} (${percentage}%)</div>`;
+        }
+    }
+
+    // Close modal on escape key
+    window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeLesson();
+    });
+
+    // Close modal on overlay click
+    document.getElementById('lessonModal').addEventListener('click', (e) => {
+        if (e.target.id === 'lessonModal') closeLesson();
+    });
+</script>
+
+</body>
+</html>
+

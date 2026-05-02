@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاختبار البعدي - أكاديمية الكيمياء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --secondary-gradient: linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%);
+            --accent-gradient: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --success-color: #22c55e;
+            --error-color: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .exam-header {
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 30px;
+        }
+
+        .exam-header h1 {
+            font-size: 3rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .exam-header p {
+            font-size: 1.2rem;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--primary-gradient);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .exam-form {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-card {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f1f5f9;
+            border-radius: 16px;
+            border-left: 5px solid var(--primary-gradient);
+            transition: all 0.3s ease;
+        }
+
+        .question-card.correct {
+            border-left-color: var(--success-color);
+            background: #f0fdf4;
+        }
+
+        .question-card.wrong {
+            border-left-color: var(--error-color);
+            background: #fef2f2;
+        }
+
+        .question-card:hover {
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-number {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-gradient);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .question-card.correct .question-number {
+            background: var(--success-color);
+        }
+
+        .question-card.wrong .question-number {
+            background: var(--error-color);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-color);
+            margin-bottom: 15px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            border-color: var(--primary-gradient);
+            background: #f8fafc;
+        }
+
+        .option input[type="radio"] {
+            margin-left: 10px;
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: #6366f1;
+        }
+
+        .option label {
+            cursor: pointer;
+            flex: 1;
+            margin: 0;
+            font-size: 1rem;
+        }
+
+        .option.selected {
+            background: #e0e7ff;
+            border-color: #6366f1;
+        }
+
+        .option.correct {
+            background: #dcfce7;
+            border-color: var(--success-color);
+        }
+
+        .option.wrong {
+            background: #fee2e2;
+            border-color: var(--error-color);
+        }
+
+        .feedback {
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: #dcfce7;
+            color: #166534;
+            border-left: 4px solid var(--success-color);
+        }
+
+        .feedback.wrong {
+            background: #fee2e2;
+            color: #991b1b;
+            border-left: 4px solid var(--error-color);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-submit {
+            background: var(--primary-gradient);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+        }
+
+        .btn-home {
+            background: #e2e8f0;
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-home:hover {
+            background: #cbd5e1;
+        }
+
+        .result-section {
+            display: none;
+            margin-top: 40px;
+            text-align: center;
+            animation: slideUp 0.5s ease;
+        }
+
+        .result-section.show {
+            display: block;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border-top: 5px solid var(--primary-gradient);
+            margin-bottom: 20px;
+        }
+
+        .result-card.excellent {
+            border-top-color: var(--success-color);
+        }
+
+        .result-card.good {
+            border-top-color: #3b82f6;
+        }
+
+        .result-card.average {
+            border-top-color: #f59e0b;
+        }
+
+        .result-card.poor {
+            border-top-color: var(--error-color);
+        }
+
+        .result-score {
+            font-size: 4rem;
+            font-weight: 900;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .result-card.excellent .result-score {
+            background: var(--success-color);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .result-card.good .result-score {
+            background: #3b82f6;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .result-card.average .result-score {
+            background: #f59e0b;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .result-card.poor .result-score {
+            background: var(--error-color);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .result-percentage {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #64748b;
+            margin-bottom: 20px;
+        }
+
+        .result-message {
+            font-size: 1.3rem;
+            color: var(--text-color);
+            margin-bottom: 30px;
+            line-height: 1.8;
+            font-weight: 600;
+        }
+
+        .result-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .detail-item {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .detail-label {
+            font-size: 0.9rem;
+            color: #64748b;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .detail-value {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text-color);
+        }
+
+        .detail-item.correct .detail-value {
+            color: var(--success-color);
+        }
+
+        .detail-item.wrong .detail-value {
+            color: var(--error-color);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .exam-header h1 {
+                font-size: 2rem;
+            }
+
+            .exam-form {
+                padding: 20px;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .result-score {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="exam-header">
+            <h1>✅ الاختبار البعدي</h1>
+            <p>أكاديمية الكيمياء - قيّم معلوماتك بعد الدراسة</p>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="exam-form">
+            <form id="examForm">
+                <!-- Questions will be generated by JavaScript -->
+            </form>
+
+            <div class="button-group">
+                <button type="button" class="btn btn-submit" onclick="submitExam()">إرسال الإجابات</button>
+                <a href="chemical.html" class="btn btn-home">العودة للرئيسية</a>
+            </div>
+
+            <div class="result-section" id="resultSection">
+                <div class="result-card" id="resultCard">
+                    <div class="result-score" id="resultScore"></div>
+                    <div class="result-percentage" id="resultPercentage"></div>
+                    <div class="result-message" id="resultMessage"></div>
+                    <div class="result-details">
+                        <div class="detail-item correct">
+                            <div class="detail-label">✅ الإجابات الصحيحة</div>
+                            <div class="detail-value" id="correctCount">0</div>
+                        </div>
+                        <div class="detail-item wrong">
+                            <div class="detail-label">❌ الإجابات الخاطئة</div>
+                            <div class="detail-value" id="wrongCount">0</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {"q": "ما هو الرمز الكيميائي لعنصر الحديد؟", "options": ["Fe", "Ir", "F", "Pb"], "a": 0},
+            {"q": "عنصر الكروم يتميز بـ:", "options": ["سهولة الصدأ", "مقاومة التآكل", "اللون الأسود", "السيولة"], "a": 1},
+            {"q": "يستخدم فحم الكوك في الفرن العالي كـ:", "options": ["عامل مؤكسد", "عامل مختزل", "مادة منظفة", "طلاء"], "a": 1},
+            {"q": "الكيمياء العضوية هي دراسة مركبات:", "options": ["النيتروجين", "الأكسجين", "الكربون", "الهيدروجين فقط"], "a": 2},
+            {"q": "عدد الروابط التساهمية التي يكونها الكربون هو:", "options": ["2", "3", "4", "5"], "a": 2},
+            {"q": "الألكانات هي هيدروكربونات:", "options": ["مشبعة", "غير مشبعة", "حلقية فقط", "نشطة جداً"], "a": 0},
+            {"q": "المجموعة الوظيفية للكحولات هي:", "options": ["COOH", "OH", "CHO", "NH2"], "a": 1},
+            {"q": "التحليل الذي يحدد نوع المادة يسمى:", "options": ["تحليل كمي", "تحليل نوعي", "تحليل فيزيائي", "تحليل حراري"], "a": 1},
+            {"q": "يستخدم المنجنيز في صناعة:", "options": ["البلاستيك", "السبائك والبطاريات", "العطور", "الأدوية"], "a": 1},
+            {"q": "خام الهيماتيت هو أحد خامات:", "options": ["النحاس", "الحديد", "الذهب", "الألومنيوم"], "a": 1},
+            {"q": "تتميز العناصر الانتقالية بـ:", "options": ["تعدد حالات التأكسد", "لون واحد فقط", "ضعف التوصيل", "انخفاض درجة الانصهار"], "a": 0},
+            {"q": "الألكينات تحتوي على رابطة:", "options": ["أحادية", "مزدوجة", "ثلاثية", "تناسقية"], "a": 1},
+            {"q": "الألكاينات تحتوي على رابطة:", "options": ["أحادية", "مزدوجة", "ثلاثية", "أيونية"], "a": 2},
+            {"q": "يستخدم البلاتين في العمليات الصناعية كـ:", "options": ["وقود", "عامل حفاز", "مذيب", "مادة بناء"], "a": 1},
+            {"q": "التحليل الكمي يهدف إلى تحديد:", "options": ["نوع المادة", "كمية المادة", "لون المادة", "رائحة المادة"], "a": 1},
+            {"q": "الأحماض الكربوكسيلية تحتوي على مجموعة:", "options": ["OH", "COOH", "CO", "CHO"], "a": 1},
+            {"q": "تستخدم الكحولات في الصناعة كـ:", "options": ["مطهرات", "وقود صلب", "أصباغ سوداء", "مواد بناء"], "a": 0},
+            {"q": "ظاهرة التكاتف في الكربون تعني قدرته على تكوين:", "options": ["روابط أيونية", "سلاسل وحلقات", "غازات خاملة", "بلورات ملحية"], "a": 1},
+            {"q": "يتم حماية الحديد من الصدأ عن طريق:", "options": ["وضعه في الماء", "الجلفنة والطلاء", "تسخينه فقط", "تعريضه للهواء"], "a": 1},
+            {"q": "العناصر الانتقالية تقع في الفئة:", "options": ["s", "p", "d", "f"], "a": 2}
+        ];
+
+        function generateQuestions() {
+            const form = document.getElementById('examForm');
+            form.innerHTML = '';
+
+            questions.forEach((question, index) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `q-card-${index}`;
+
+                const numberDiv = document.createElement('div');
+                numberDiv.className = 'question-number';
+                numberDiv.textContent = index + 1;
+
+                const textDiv = document.createElement('div');
+                textDiv.className = 'question-text';
+                textDiv.textContent = question.q;
+
+                card.appendChild(numberDiv);
+                card.appendChild(textDiv);
+
+                const optionsDiv = document.createElement('div');
+                optionsDiv.className = 'options';
+
+                question.options.forEach((option, optIndex) => {
+                    const label = document.createElement('label');
+                    label.className = 'option';
+                    label.id = `opt-${index}-${optIndex}`;
+
+                    const input = document.createElement('input');
+                    input.type = 'radio';
+                    input.name = `q${index}`;
+                    input.value = optIndex;
+                    input.addEventListener('change', updateProgress);
+
+                    const span = document.createElement('span');
+                    span.textContent = option;
+
+                    label.appendChild(input);
+                    label.appendChild(span);
+                    optionsDiv.appendChild(label);
+                });
+
+                card.appendChild(optionsDiv);
+
+                const feedback = document.createElement('div');
+                feedback.className = 'feedback';
+                feedback.id = `feedback-${index}`;
+                card.appendChild(feedback);
+
+                form.appendChild(card);
+            });
+        }
+
+        function updateProgress() {
+            const form = document.getElementById('examForm');
+            const inputs = form.querySelectorAll('input[type="radio"]:checked');
+            const total = questions.length;
+            const answered = inputs.length;
+            const percentage = (answered / total) * 100;
+            document.getElementById('progressFill').style.width = percentage + '%';
+        }
+
+        function submitExam() {
+            const form = document.getElementById('examForm');
+            const inputs = form.querySelectorAll('input[type="radio"]');
+            let answered = 0;
+
+            inputs.forEach(input => {
+                if (input.checked) answered++;
+            });
+
+            if (answered < questions.length) {
+                alert('⚠️ الرجاء الإجابة على جميع الأسئلة قبل الإرسال');
+                return;
+            }
+
+            // Calculate score and show corrections
+            let score = 0;
+            questions.forEach((question, index) => {
+                const card = document.getElementById(`q-card-${index}`);
+                const feedback = document.getElementById(`feedback-${index}`);
+                const selectedOption = form.querySelector(`input[name="q${index}"]:checked`);
+                const selectedValue = parseInt(selectedOption.value);
+
+                card.classList.remove('correct', 'wrong');
+                feedback.classList.remove('correct', 'wrong', 'show');
+
+                // Mark all options
+                for (let i = 0; i < question.options.length; i++) {
+                    const opt = document.getElementById(`opt-${index}-${i}`);
+                    opt.classList.remove('selected', 'correct', 'wrong');
+
+                    if (i === selectedValue) {
+                        opt.classList.add('selected');
+                    }
+
+                    if (i === question.a) {
+                        opt.classList.add('correct');
+                    }
+                }
+
+                if (selectedValue === question.a) {
+                    score++;
+                    card.classList.add('correct');
+                    feedback.textContent = '✅ إجابة صحيحة!';
+                    feedback.classList.add('correct', 'show');
+                } else {
+                    card.classList.add('wrong');
+                    feedback.textContent = `❌ الإجابة الصحيحة: ${question.options[question.a]}`;
+                    feedback.classList.add('wrong', 'show');
+                }
+            });
+
+            // Display results
+            const total = questions.length;
+            const percentage = Math.round((score / total) * 100);
+            const wrong = total - score;
+
+            document.getElementById('resultScore').textContent = `${score} / ${total}`;
+            document.getElementById('resultPercentage').textContent = `${percentage}%`;
+            document.getElementById('correctCount').textContent = score;
+            document.getElementById('wrongCount').textContent = wrong;
+
+            // Set message and styling
+            let message = '';
+            let resultClass = '';
+
+            if (percentage === 100) {
+                message = '🌟 ممتاز جداً! أداء استثنائي، لقد أتقنت المنهج بنجاح!';
+                resultClass = 'excellent';
+            } else if (percentage >= 80) {
+                message = '👏 ممتاز! أداء رائع، فهمت معظم المحتوى بشكل ممتاز.';
+                resultClass = 'excellent';
+            } else if (percentage >= 60) {
+                message = '👍 جيد! أداء مقبول، لكن هناك نقاط تحتاج إلى مراجعة إضافية.';
+                resultClass = 'average';
+            } else if (percentage >= 40) {
+                message = '📚 متوسط، استمر في المراجعة والتركيز على الأجزاء الضعيفة.';
+                resultClass = 'average';
+            } else {
+                message = '💪 لا تستسلم! راجع الدروس مرة أخرى وركز على الأساسيات.';
+                resultClass = 'poor';
+            }
+
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('resultCard').className = `result-card ${resultClass}`;
+
+            // Hide buttons and show results
+            document.querySelector('.button-group').style.display = 'none';
+            document.getElementById('resultSection').classList.add('show');
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        document.addEventListener('DOMContentLoaded', generateQuestions);
+    </script>
+</body>
+</html>

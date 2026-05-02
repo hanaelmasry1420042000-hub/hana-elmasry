@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية الكيمياء التفاعلية - الإصدار النهائي المصلح</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --secondary-gradient: linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%);
+            --accent-gradient: linear-gradient(135deg, #f59e0b 0%, #ef4444 100%);
+            --bg-color: #f8fafc;
+            --text-color: #1e293b;
+            --success-color: #22c55e;
+            --error-color: #ef4444;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+        .main-header { text-align: center; padding: 40px 0; }
+        .main-header h1 {
+            font-size: 3.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .unit-card {
+            border-radius: 24px;
+            padding: 25px;
+            color: white;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .unit-card:hover { transform: translateY(-10px); }
+        .unit-card:nth-child(1) { background: var(--primary-gradient); }
+        .unit-card:nth-child(2) { background: var(--secondary-gradient); }
+        .unit-card:nth-child(3) { background: var(--accent-gradient); }
+
+        .unit-card h2 { font-size: 1.5rem; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.2); padding-bottom: 10px; }
+
+        .lesson-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 18px;
+            margin-bottom: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            transition: all 0.3s;
+        }
+        .lesson-item:hover { background: rgba(255, 255, 255, 0.2); transform: scale(1.02); }
+
+        /* Fullscreen Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 9999;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: #fff;
+            overflow-y: auto;
+        }
+
+        .modal-content { min-height: 100vh; position: relative; }
+
+        .close-btn {
+            position: fixed; left: 30px; top: 30px;
+            width: 50px; height: 50px;
+            background: #ef4444; color: white;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 24px; cursor: pointer; z-index: 10000;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+
+        .lesson-hero {
+            height: 300px;
+            background: var(--primary-gradient);
+            display: flex; align-items: center; justify-content: center;
+            color: white; text-align: center; padding: 20px;
+        }
+        .lesson-hero h1 { font-size: 2.5rem; font-weight: 900; }
+
+        .lesson-container { max-width: 900px; margin: -50px auto 50px; background: white; border-radius: 30px; padding: 40px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1); }
+
+        .section { margin-bottom: 40px; }
+        .section h3 { font-size: 1.6rem; color: #4f46e5; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+        .section p, .section li { font-size: 1.1rem; color: #475569; margin-bottom: 10px; }
+
+        /* Quiz Feedback Styles */
+        .question-card {
+            background: #f1f5f9; padding: 20px; border-radius: 20px; margin-bottom: 20px;
+            border: 2px solid transparent; transition: all 0.3s;
+        }
+        .question-card.correct { border-color: var(--success-color); background: #f0fdf4; }
+        .question-card.wrong { border-color: var(--error-color); background: #fef2f2; }
+
+        .options { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 15px; }
+        .options label {
+            padding: 10px 20px; background: white; border: 1px solid #e2e8f0;
+            border-radius: 12px; cursor: pointer; transition: all 0.2s;
+        }
+        .options input { display: none; }
+        .options label:has(input:checked) { background: #6366f1; color: white; border-color: #6366f1; }
+
+        .feedback-text { margin-top: 10px; font-weight: 700; display: none; }
+        .correct .feedback-text { display: block; color: var(--success-color); }
+        .wrong .feedback-text { display: block; color: var(--error-color); }
+
+        .btn-check {
+            width: 100%; padding: 15px; border-radius: 15px; background: var(--primary-gradient);
+            color: white; border: none; font-weight: 700; cursor: pointer; font-size: 1.1rem;
+        }
+
+        footer { text-align: center; padding: 40px; color: #94a3b8; }
+        .test-buttons {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    text-decoration: none;
+    color: white;
+    transition: 0.3s;
+}
+
+/* قبلي */
+.btn.pre {
+    background: linear-gradient(to right, #36d1dc, #5b86e5);
+}
+
+/* بعدي */
+.btn.post {
+    background: linear-gradient(to right, #ff7e5f, #feb47b);
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+
+
+.img1 {
+    display: block;
+    width: 350px;
+    margin: 40px auto;
+    border-radius: 15px;
+    border: 4px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(to right, #6a5af9, #ff7e5f) border-box;
+}
+.img2 {
+    display: block;
+    width: 380px;
+    margin: 40px auto;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+}
+.img3 {
+    display: block;
+    width: 380px;
+    margin: 40px auto;
+    border-radius: 50%;
+    transition: 0.5s;
+}
+
+.img3:hover {
+    transform: rotate(10deg) scale(1.05);
+}
+.img4 {
+    display: block;
+    width: 380px;
+    margin: 40px auto;
+    border-radius: 15px;
+    border: 4px dashed #ff7eb3;
+}
+.img5 {
+    display: block;
+    width: 380px;
+    margin: 40px auto;
+    border-radius: 15px;
+    box-shadow: 0 0 20px #00f2fe;
+}
+.img6 {
+    display: block;
+    width: 380px;
+    margin: 40px auto;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.img6:hover {
+    transform: scale(1.1);
+}
+.img7 {
+    display: block;
+    width: 380px;
+    margin: 40px auto;
+    border-radius: 15px;
+    border: 4px solid #ff7e5f;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="main-header">
+        <h1>CHEMISTRY</h1>
+        <p style="font-weight: 700; color: #64748b;">المستقبل يبدأ من المختبر</p>
+        <div class="test-buttons">
+    <a href="pre-chemical.html" class="btn pre">📝 الاختبار القبلي</a>
+</div>
+    </header>
+
+    <main class="units-grid">
+        <!-- Unit 1 -->
+        <div class="unit-card">
+            <h2>الباب الأول: العناصر الانتقالية</h2>
+            <div class="lesson-item" onclick="openLesson('1-1')"><span>1. مقدمة العناصر الانتقالية</span> ➔</div>
+            <div class="lesson-item" onclick="openLesson('1-2')"><span>2. كيمياء الحديد واستخلاصه</span> ➔</div>
+            <div class="lesson-item" onclick="openLesson('1-3')"><span>3. الكروم والمنجنيز</span> ➔</div>
+        </div>
+        <!-- Unit 2 -->
+        <div class="unit-card">
+            <h2>الباب الثاني: الكيمياء العضوية</h2>
+            <div class="lesson-item" onclick="openLesson('2-1')"><span>1. أساسيات الكربون</span> ➔</div>
+            <div class="lesson-item" onclick="openLesson('2-2')"><span>2. عالم الهيدروكربونات</span> ➔</div>
+            <div class="lesson-item" onclick="openLesson('2-3')"><span>3. المشتقات الوظيفية</span> ➔</div>
+        </div>
+        <!-- Unit 3 -->
+        <div class="unit-card">
+            <h2>الباب الثالث: التحليل الكيميائي</h2>
+            <div class="lesson-item" onclick="openLesson('3-1')"><span>1. فن التحليل الكيميائي</span> ➔</div>
+        </div>
+    </main>
+    <div class="test-buttons">
+    <a href="post-chemical.html" class="btn post">📊 الاختبار البعدي</a>
+</div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة لمنصة الكيمياء التفاعلية &copy; 2024</p>
+    </footer>
+</div>
+
+<div id="lesson-modal" class="modal">
+    <div class="modal-content">
+        <div class="close-btn" onclick="closeLesson()">✕</div>
+        <div id="lesson-render"></div>
+    </div>
+</div>
+
+<script>
+const chemistryData = {
+    "1-1": {
+        title: "مقدمة في العناصر الانتقالية",
+        color: "linear-gradient(135deg, #6366f1 0%, #a855f7 100%)",
+        content: `
+            <div class="section">
+                <h3>🎯 الأهداف التعليمية</h3>
+                <ul>
+                    <li>فهم التوزيع الإلكتروني لعناصر الفئة d.</li>
+                    <li>تحديد موقع العناصر الانتقالية في الجدول الدوري الحديث.</li>
+                    <li>تفسير تعدد حالات التأكسد والنشاط الحفزي.</li>
+                    <li>دراسة الخواص المغناطيسية والألوان في الأيونات.</li>
+                </ul>
+            </div>
+            <div class="section">
+                <h3> الشرح </h3>
+                <div class="lesson-with-image">
+    <div class="lesson-text">
+                <p>العناصر الانتقالية هي العناصر التي يمتلك ذراتها أو أيوناتها مستوى فرعي (d) أو (f) غير مكتمل بالإلكترونات. تقع العناصر الانتقالية الرئيسية في منتصف الجدول الدوري (الفئة d) وتتكون من 10 أعمدة رأسية.</p>
+                 <img src="images/العناصر الانتقالية.jpeg" class="img1">
+                <p><b>لماذا هي مميزة؟</b> يرجع ذلك إلى تقارب طاقة المستويين الفرعيين (4s) و (3d)، مما يسمح بخروج الإلكترونات منهما بالتتابع، وهذا يفسر تعدد حالات التأكسد.</p>
+                <p><b>النشاط الحفزي:</b> تعتبر عوامل حفازة مثالية لأن إلكترونات d و s تكون روابط مع الجزيئات المتفاعلة، مما يزيد من تركيزها على سطح الحافز ويضعف الروابط بينها، فيقلل طاقة التنشيط.</p>
+                <p><b>المركبات الملونة:</b> تظهر الألوان نتيجة امتصاص طاقة الضوء المرئي لإثارة إلكترونات d المفردة، واللون الذي نراه هو اللون المتمم للون الممتص.</p>
+            </div>
+        `,
+        quiz: [
+            { q: "تقع العناصر الانتقالية الرئيسية في الفئة d.", a: "true", type: "tf" },
+            { q: "تعدد حالات التأكسد يرجع لتقارب طاقة المستويين 4s و 3d.", a: "true", type: "tf" },
+            { q: "العنصر الذي يستخدم كعامل حفاز في صناعة النشادر هو:", options: ["الحديد", "النحاس", "الخارصين"], a: "الحديد", type: "mcq" }
+        ]
+    },
+    "1-2": {
+        title: "كيمياء الحديد واستخلاصه",
+        color: "linear-gradient(135deg, #6366f1 0%, #a855f7 100%)",
+        content: `
+            <div class="section">
+                <h3>🎯 الأهداف التعليمية</h3>
+                <ul>
+                    <li>دراسة خامات الحديد وتجهيزها.</li>
+                    <li>فهم التفاعلات الكيميائية داخل الفرن العالي وفرن مدركس.</li>
+                    <li>التعرف على أنواع السبائك (بينية، استبدالية، بينفلزية).</li>
+                    <li>تفسير ميكانيكية الصدأ وطرق الحماية الكاثودية والأنودية.</li>
+                </ul>
+            </div>
+            <div class="section">
+                <h3> الشرح </h3>
+                <p>الحديد (Fe) هو عصب الصناعات الثقيلة. لا يوجد حراً في الطبيعة إلا في النيازك، ويوجد في القشرة الأرضية على هيئة أكاسيد مثل الهيماتيت (Fe2O3) والليمونيت والماجنيتيت.</p>
+                <p><b>مراحل الاستخلاص:</b> تبدأ بتجهيز الخام (تحسين الخواص الفيزيائية والكيميائية بالتحميص)، ثم الاختزال في الأفران، وأخيراً إنتاج الصلب.</p>
+                <p><b>السبائك:</b> هي خليط من فلزين أو أكثر. السبيكة البينية (مثل الحديد والكرتون) تزيد الصلابة، والاستبدالية (مثل الصلب الذي لا يصدأ) تحسن المقاومة للتآكل.</p>
+              <div class="lesson-with-image">
+    <img src="images/الحديد.jpeg" class="img2">
+  <p><b>الصدأ:</b> عملية كهروكيميائية تتطلب أكسجين وماء. يمكن حماية الحديد بالجلفنة أو باستخدام قطب مضحي (المغنيسيوم).</p>
+            </div>
+        `,
+        quiz: [
+            { q: "الخام الرئيسي لاستخلاص الحديد هو الهيماتيت.", a: "true", type: "tf" },
+            { q: "تستخدم الجلفنة لحماية الحديد بتغطيته بطبقة من:", options: ["الزنك", "القصدير", "النحاس"], a: "الزنك", type: "mcq" }
+        ]
+    },
+    "1-3": {
+        title: "الكروم والمنجنيز",
+        color: "linear-gradient(135deg, #6366f1 0%, #a855f7 100%)",
+        content: `
+            <div class="section">
+                <h3>🎯 الأهداف التعليمية</h3>
+                <ul>
+                    <li>المقارنة بين الكروم والمنجنيز من حيث الخواص.</li>
+                    <li>التعرف على استخداماتهما الصناعية.</li>
+                    <li>فهم حالات التأكسد المتعددة لكل منهما.</li>
+                </ul>
+            </div>
+            <div class="section">
+                <h3> الشرح </h3>
+                <p><b>الكروم (Cr):</b> عنصر يتميز بمقاومته العالية للتآكل والصدأ، ويستخدم في طلاء المعادن وصناعة الفولاذ المقاوم للصدأ (Stainless Steel).</p>
+                <p><b>المنجنيز (Mn):</b> عنصر مهم جداً في صناعة السبائك، حيث يزيد من صلابة الحديد ويستخدم في صناعة قضبان السكك الحديدية والبطاريات الجافة.</p>
+           <div class="lesson-with-image">
+    <img src="images/الكروم.jpeg" class="img3">
+                </div>
+        `,
+        quiz: [
+            { q: "يستخدم الكروم في طلاء المعادن لحمايتها من الصدأ.", a: "true", type: "tf" },
+            { q: "المنجنيز يزيد من صلابة الحديد عند تكوين سبيكة.", a: "true", type: "tf" }
+        ]
+    },
+    "2-1": {
+        title: "أساسيات الكيمياء العضوية",
+        color: "linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%)",
+        content: `
+            <div class="section">
+                <h3>🎯 الأهداف التعليمية</h3>
+                <ul>
+                    <li>التمييز بين المركبات العضوية وغير العضوية.</li>
+                    <li>فهم نظرية القوة الحيوية وكيف تم دحضها (تجربة فولر).</li>
+                    <li>دراسة الروابط التساهمية في ذرة الكربون.</li>
+                    <li>التعرف على الصيغ الجزيئية والبنائية والآيزوميرزم.</li>
+                </ul>
+            </div>
+            <div class="section">
+                <h3> الشرح </h3>
+                <p>الكيمياء العضوية هي كيمياء مركبات الكربون (باستثناء الأكاسيد والكربونات والسيانيد). تمكن العالم فولر من تحطيم نظرية القوة الحيوية بتحضير اليوريا في المختبر.</p>
+              <div class="lesson-with-image">
+    <img src="images/الكيمياء العضوية.jpeg" class="img4">
+                <p><b>وفرة المركبات العضوية:</b> يرجع ذلك لقدرة الكربون على الارتباط بروابط أحادية وثنائية وثلاثية، وتكوين سلاسل وحلقات متنوعة.</p>
+                <p><b>المشابهة الجزيئية (الآيزوميرزم):</b> ظاهرة وجود عدة مركبات لها نفس الصيغة الجزيئية ولكنها تختلف في الصيغة البنائية والخواص الفيزيائية والكيميائية.</p>
+            </div>
+        `,
+        quiz: [
+            { q: "العالم الذي حضر اليوريا في المختبر هو فولر.", a: "true", type: "tf" },
+            { q: "تتميز المركبات العضوية بوجود عنصر:", options: ["الكربون", "النيتروجين", "الكبريت"], a: "الكربون", type: "mcq" }
+        ]
+    },
+    "2-2": {
+        title: "عالم الهيدروكربونات",
+        color: "linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%)",
+        content: `
+            <div class="section">
+                <h3>🎯 الأهداف التعليمية</h3>
+                <ul>
+                    <li>تصنيف الهيدروكربونات إلى أليفاتية وأروماتية.</li>
+                    <li>فهم الفرق بين المركبات المشبعة وغير المشبعة.</li>
+                    <li>دراسة الألكانات والألكينات والألكاينات.</li>
+                    <li>التعرف على تفاعلات الاحتراق والإضافة والاستبدال.</li>
+                </ul>
+            </div>
+            <div class="section">
+                <h3> الشرح </h3>
+              
+                <p>الهيدروكربونات هي أبسط المركبات العضوية وتتكون من الكربون والهيدروجين فقط. تنقسم إلى:</p>
+                <p><b>1. الألكانات (Alkanes):</b> مركبات مشبعة جميع روابطها أحادية من النوع سيجما القوي، وصيغتها العامة CnH2n+2. مثال: الميثان (CH4).</p>
+                <p><b>2. الألكينات (Alkenes):</b> مركبات غير مشبعة تحتوي على رابطة مزدوجة واحدة على الأقل، وصيغتها العامة CnH2n. مثال: الإيثين (C2H4).</p>
+                <p><b>3. الألكاينات (Alkynes):</b> مركبات غير مشبعة تحتوي على رابطة ثلاثية، وصيغتها العامة CnH2n-2. مثال: الإيثاين (الأسيتيلين).</p>
+                <p><b>التفاعلات:</b> الألكانات تتفاعل بالاستبدال، بينما الألكينات والألكاينات تتفاعل بالإضافة لكسر الروابط باي الضعيفة.</p>
+      <div class="lesson-with-image">
+    <img src="images/هيدرو.jpeg" class="img5">
+                </div>
+        `,
+        quiz: [
+            { q: "الألكانات هي هيدروكربونات مشبعة.", a: "true", type: "tf" },
+            { q: "الصيغة العامة للألكينات هي CnH2n.", a: "true", type: "tf" },
+            { q: "تتفاعل الألكينات مع الهيدروجين عن طريق تفاعل:", options: ["الاستبدال", "الإضافة", "النزع"], a: "الإضافة", type: "mcq" }
+        ]
+    },
+    "2-3": {
+        title: "المشتقات الوظيفية",
+        color: "linear-gradient(135deg, #3b82f6 0%, #2dd4bf 100%)",
+        content: `
+            <div class="section">
+                <h3>🎯 الأهداف التعليمية</h3>
+                <ul>
+                    <li>التعرف على المجموعات الوظيفية المختلفة.</li>
+                    <li>دراسة الكحولات والفينولات والأحماض الكربوكسيلية.</li>
+                    <li>فهم تفاعلات الأسترة والتحلل المائي.</li>
+                    <li>التعرف على الاستخدامات الطبية والصناعية للمشتقات.</li>
+                </ul>
+            </div>
+            <div class="section">
+                <h3> الشرح </h3>
+                <p>المشتقات العضوية هي مركبات تحتوي على الكربون والهيدروجين بالإضافة لعناصر أخرى مثل الأكسجين والنيتروجين، وتحدد خواصها "المجموعة الوظيفية".</p>
+               <div class="lesson-with-image">
+    <img src="images/المشتقات العضوية.jpeg" class="img6">
+                <p><b>الكحولات (Alcohols):</b> تحتوي على مجموعة الهيدروكسيل (-OH) المرتبطة بمجموعة ألكيل. مثال: الإيثانول المستخدم كمطهر.</p>
+                <p><b>الأحماض الكربوكسيلية:</b> تحتوي على مجموعة الكربوكسيل (-COOH). مثال: حمض الخليك (الأسيتيك).</p>
+                <p><b>الإسترات:</b> تنتج من تفاعل الحمض مع الكحول، وتتميز برائحتها الذكية وتستخدم في صناعة العطور والنكهات.</p>
+            </div>
+        `,
+        quiz: [
+            { q: "المجموعة الوظيفية في الكحولات هي الهيدروكسيل (-OH).", a: "true", type: "tf" },
+            { q: "تنتج الإسترات من تفاعل الحمض مع:", options: ["القاعدة", "الكحول", "الألكان"], a: "الكحول", type: "mcq" }
+        ]
+    },
+    "3-1": {
+        title: "فن التحليل الكيميائي",
+        color: "linear-gradient(135deg, #f59e0b 0%, #ef4444 100%)",
+        content: `
+            <div class="section">
+                <h3>🎯 الأهداف التعليمية</h3>
+                <ul>
+                    <li>التعرف على الكشف عن الأنيونات والكاتيونات.</li>
+                    <li>فهم طرق التحليل الحجمي (المعايرة).</li>
+                    <li>دراسة التحليل الوزني (التطاير والترسيب).</li>
+                </ul>
+            </div>
+            <div class="section">
+                <h3> الشرح </h3>
+                <div class="lesson-with-image">
+    <img src="images/التحليل الكيميائي.jpeg" class="img7">
+                <p>التحليل الكيميائي يهدف للتعرف على هوية المادة (نوعي) وتقدير نسب مكوناتها (كمي). يستخدم في الطب لتشخيص الأمراض وفي الزراعة لتحسين التربة.</p>
+                <p><b>المعايرة:</b> عملية إضافة محلول معلوم التركيز (قياسي) إلى محلول مجهول التركيز للوصول لنقطة التعادل باستخدام الأدلة (مثل عباد الشمس).</p>
+                <p><b>التحليل الكمي:</b> ينقسم إلى تحليل حجمي (معايرة) وتحليل وزني (تطاير وترسيب) لحساب الكتل والنسب المئوية للمكونات.</p>
+            </div>
+        `,
+        quiz: [
+            { q: "التحليل النوعي يهدف لتقدير نسبة المادة.", a: "false", type: "tf" },
+            { q: "يستخدم دليل الميثيل البرتقالي في عمليات:", options: ["المعايرة", "الترسيب", "التطاير"], a: "المعايرة", type: "mcq" }
+        ]
+    }
+};
+
+function openLesson(id) {
+    const lesson = chemistryData[id];
+    if(!lesson) {
+        alert("عذراً، هذا الدرس قيد التطوير أو غير موجود.");
+        return;
+    }
+
+    let quizHtml = '';
+    lesson.quiz.forEach((q, i) => {
+        quizHtml += `
+            <div class="question-card" id="q-card-${i}">
+                <p>${i+1}. ${q.q}</p>
+                <div class="options">
+                    ${q.type === 'tf' ? `
+                        <label><input type="radio" name="q${i}" value="true"> صح</label>
+                        <label><input type="radio" name="q${i}" value="false"> خطأ</label>
+                    ` : q.options.map(opt => `<label><input type="radio" name="q${i}" value="${opt}"> ${opt}</label>`).join('')}
+                </div>
+                <div class="feedback-text" id="feedback-${i}"></div>
+            </div>
+        `;
+    });
+
+    const html = `
+        <div class="lesson-hero" style="background: ${lesson.color}">
+            <h1>${lesson.title}</h1>
+        </div>
+        <div class="lesson-container">
+            ${lesson.content}
+            <div class="section">
+                <h3>💡 الأنشطة التفاعلية</h3>
+                <div id="quiz-box">${quizHtml}</div>
+                <button class="btn-check" onclick="checkQuiz('${id}')">تحقق من إجاباتك الآن</button>
+            </div>
+        </div>
+    `;
+
+    document.getElementById('lesson-render').innerHTML = html;
+    document.getElementById('lesson-modal').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function checkQuiz(id) {
+    const lesson = chemistryData[id];
+    lesson.quiz.forEach((q, i) => {
+        const card = document.getElementById(`q-card-${i}`);
+        const feedback = document.getElementById(`feedback-${i}`);
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        
+        card.classList.remove('correct', 'wrong');
+        
+        if (!selected) {
+            card.classList.add('wrong');
+            feedback.innerText = "⚠️ يرجى اختيار إجابة!";
+        } else if (selected.value === q.a) {
+            card.classList.add('correct');
+            feedback.innerText = "✅ إجابة صحيحة! أحسنت.";
+        } else {
+            card.classList.add('wrong');
+            feedback.innerText = `❌ إجابة خاطئة. الإجابة الصحيحة هي: ${q.a === 'true' ? 'صح' : q.a === 'false' ? 'خطأ' : q.a}`;
+        }
+    });
+}
+
+function closeLesson() {
+    document.getElementById('lesson-modal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+</script>
+</body>
+</html>
+
+
+

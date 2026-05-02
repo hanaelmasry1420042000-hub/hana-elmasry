@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاختبار القبلي - الفيزياء</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --success-color: #27ae60;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-color: #333;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 50px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            margin-bottom: 15px;
+        }
+
+        .question-card p {
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .options {
+            display: flex;
+            gap: 20px;
+        }
+
+        .options label {
+            cursor: pointer;
+            background: #eee;
+            padding: 8px 25px;
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .options input {
+            margin-left: 10px;
+        }
+
+        .options label:has(input:checked) {
+            background: var(--secondary-color);
+            color: white;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            cursor: pointer;
+            border: none;
+            transition: background 0.3s, transform 0.2s;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1.1rem;
+        }
+
+        .btn-success { background-color: var(--success-color); color: white; }
+        .btn-success:hover { background-color: #219150; transform: scale(1.05); }
+
+        .btn-primary { background-color: var(--secondary-color); color: white; }
+
+        .center-btn { text-align: center; margin-top: 30px; }
+
+        .hidden { display: none; }
+
+        .result-card { text-align: center; padding: 40px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>الاختبار القبلي</h1>
+            <p>أجب عن الـ 20 سؤالاً التالية بـ (صح) أو (خطأ)</p>
+        </header>
+
+        <form id="quiz-form">
+            <div id="questions-container">
+                <!-- سيتم توليد الأسئلة هنا بواسطة JavaScript -->
+            </div>
+            <div class="center-btn">
+                <button type="submit" class="btn btn-success">إرسال الإجابات والانتقال للمحتوى</button>
+            </div>
+        </form>
+
+        <div id="result-container" class="hidden">
+            <div class="card result-card">
+                <h2>أحسنت! انتهيت من الاختبار القبلي.</h2>
+                <p style="margin: 20px 0;">سيتم الآن توجيهك إلى صفحة المحتوى التعليمي لبدء الدراسة.</p>
+                <a href="physical.html" class="btn btn-primary">الانتقال للمحتوى (physical.html)</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            "التيار الكهربي هو حركة الشحنات الكهربية داخل موصل.",
+            "ينشأ التيار الكهربي بدون الحاجة لفرق جهد.",
+            "اتجاه التيار الاصطلاحي من القطب الموجب إلى السالب.",
+            "تقاس شدة التيار الكهربي بوحدة الكولوم.",
+            "النحاس يعتبر من المواد العازلة للكهرباء.",
+            "أشباه الموصلات تستخدم في صناعة الإلكترونيات.",
+            "بزيادة درجة حرارة الفلزات تزداد مقاومتها الكهربية.",
+            "التيار المستمر (DC) يغير اتجاهه باستمرار.",
+            "قانون أوم يربط بين الجهد والتيار والمقاومة.",
+            "كلما زاد طول السلك قلت مقاومته الكهربية.",
+            "في توصيل التوالي يكون التيار ثابتاً في جميع المقاومات.",
+            "الأميتر هو الجهاز المستخدم لقياس فرق الجهد.",
+            "المجال المغناطيسي يظهر حول سلك يمر به تيار كهربي.",
+            "خطوط المجال المغناطيسي تخرج من القطب الجنوبي.",
+            "تزداد قوة المجال المغناطيسي بزيادة عدد لفات الملف.",
+            "الحث الكهرومغناطيسي هو توليد تيار نتيجة تغير المجال المغناطيسي.",
+            "قاعدة لنز تحدد اتجاه التيار المستحث بحيث يقاوم التغير المسبب له.",
+            "التأثير الكهروضوئي هو خروج إلكترونات عند سقوط ضوء على معدن.",
+            "طاقة الفوتون تعتمد على شدة الضوء الساقط.",
+            "الخلايا الشمسية هي أحد تطبيقات التأثير الكهروضوئي."
+        ];
+
+        const container = document.getElementById('questions-container');
+        const form = document.getElementById('quiz-form');
+        const resultContainer = document.getElementById('result-container');
+
+        // توليد الأسئلة تلقائياً
+        questions.forEach((q, index) => {
+            const qDiv = document.createElement('div');
+            qDiv.className = 'card question-card';
+            qDiv.innerHTML = `
+                <p>${index + 1}. ${q}</p>
+                <div class="options">
+                    <label><input type="radio" name="q${index}" value="true" required> صح</label>
+                    <label><input type="radio" name="q${index}" value="false"> خطأ</label>
+                </div>
+            `;
+            container.appendChild(qDiv);
+        });
+
+        // التعامل مع إرسال النموذج
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            form.classList.add('hidden');
+            resultContainer.classList.remove('hidden');
+            window.scrollTo(0, 0);
+            
+            // ملاحظة: هنا يمكنك إضافة كود للانتقال التلقائي بعد ثوانٍ قليلة إذا أردتِ
+            // setTimeout(() => { window.location.href = 'physical.html'; }, 3000);
+        });
+    </script>
+</body>
+</html>
+

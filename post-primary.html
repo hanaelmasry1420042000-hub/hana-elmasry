@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الاختبار البعدي</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+body{
+font-family:Cairo;
+background: linear-gradient(135deg, #667eea, #764ba2);
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+color:#667eea;
+margin-bottom:30px;
+font-size:30px;
+}
+
+/* السؤال */
+.question{
+margin:20px 0;
+padding:20px;
+background: linear-gradient(135deg, #f6f9ff, #eef3ff);
+border-radius:15px;
+font-size:20px;
+font-weight:bold;
+border-right:6px solid #667eea;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.question:hover{
+transform:scale(1.02);
+}
+
+.q-title{
+color:#667eea;
+font-size:22px;
+display:block;
+margin-bottom:10px;
+}
+
+/* الاختيارات */
+label{
+display:block;
+background:white;
+padding:10px;
+margin:8px 0;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+label:hover{
+background:#667eea;
+color:white;
+}
+
+input[type="radio"]{
+margin-left:10px;
+transform:scale(1.3);
+}
+
+/* زر */
+button{
+margin-top:30px;
+padding:15px;
+width:100%;
+border:none;
+border-radius:15px;
+background: linear-gradient(135deg, #28a745, #20c997);
+color:white;
+font-size:20px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* النتيجة */
+.result{
+text-align:center;
+font-size:24px;
+margin-top:20px;
+font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>✅ الاختبار البعدي</h1>
+
+<form id="quizForm">
+
+<!-- نفس الأسئلة مع إجابات صح (value=1) -->
+
+<div class="question">
+<span class="q-title">1. النظام هو مجموعة أجزاء مرتبطة</span>
+<label><input type="radio" name="q1" value="1"> صح</label>
+<label><input type="radio" name="q1" value="0"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">2. الطاقة لا تتحول</span>
+<label><input type="radio" name="q2" value="0"> صح</label>
+<label><input type="radio" name="q2" value="1"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">3. الماء مادة</span>
+<label><input type="radio" name="q3" value="1"> صح</label>
+<label><input type="radio" name="q3" value="0"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">4. النباتات لا تتنفس</span>
+<label><input type="radio" name="q4" value="0"> صح</label>
+<label><input type="radio" name="q4" value="1"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">5. الشمس مصدر طاقة</span>
+<label><input type="radio" name="q5" value="1"> صح</label>
+<label><input type="radio" name="q5" value="0"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">6. الهواء ليس مادة</span>
+<label><input type="radio" name="q6" value="0"> صح</label>
+<label><input type="radio" name="q6" value="1"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">7. الجسم نظام</span>
+<label><input type="radio" name="q7" value="1"> صح</label>
+<label><input type="radio" name="q7" value="0"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">8. الحركة نوع طاقة</span>
+<label><input type="radio" name="q8" value="1"> صح</label>
+<label><input type="radio" name="q8" value="0"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">9. القمر يضيء بنفسه</span>
+<label><input type="radio" name="q9" value="0"> صح</label>
+<label><input type="radio" name="q9" value="1"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">10. الكائنات الحية تنمو</span>
+<label><input type="radio" name="q10" value="1"> صح</label>
+<label><input type="radio" name="q10" value="0"> غلط</label>
+</div>
+
+<!-- اختياري -->
+
+<div class="question">
+<span class="q-title">11. المدخلات هي:</span>
+<label><input type="radio" name="q11" value="1"> ما يدخل للنظام</label>
+<label><input type="radio" name="q11" value="0"> النتائج</label>
+</div>
+
+<div class="question">
+<span class="q-title">12. الجهاز المسؤول عن التنفس:</span>
+<label><input type="radio" name="q12" value="1"> الجهاز التنفسي</label>
+<label><input type="radio" name="q12" value="0"> الجهاز العصبي</label>
+</div>
+
+<div class="question">
+<span class="q-title">13. الطاقة الضوئية تأتي من:</span>
+<label><input type="radio" name="q13" value="1"> الشمس</label>
+<label><input type="radio" name="q13" value="0"> الماء</label>
+</div>
+
+<div class="question">
+<span class="q-title">14. المادة لها:</span>
+<label><input type="radio" name="q14" value="1"> كتلة وحجم</label>
+<label><input type="radio" name="q14" value="0"> كتلة فقط</label>
+</div>
+
+<div class="question">
+<span class="q-title">15. الحيوان:</span>
+<label><input type="radio" name="q15" value="1"> يعتمد على غيره</label>
+<label><input type="radio" name="q15" value="0"> يصنع غذاءه</label>
+</div>
+
+<div class="question">
+<span class="q-title">16. الحالة الغازية:</span>
+<label><input type="radio" name="q16" value="1"> غير ثابتة</label>
+<label><input type="radio" name="q16" value="0"> ثابتة</label>
+</div>
+
+<div class="question">
+<span class="q-title">17. القلب:</span>
+<label><input type="radio" name="q17" value="1"> يضخ الدم</label>
+<label><input type="radio" name="q17" value="0"> يهضم الطعام</label>
+</div>
+
+<div class="question">
+<span class="q-title">18. الشمس:</span>
+<label><input type="radio" name="q18" value="1"> نجم</label>
+<label><input type="radio" name="q18" value="0"> كوكب</label>
+</div>
+
+<div class="question">
+<span class="q-title">19. السلسلة الغذائية تبدأ بـ:</span>
+<label><input type="radio" name="q19" value="1"> النبات</label>
+<label><input type="radio" name="q19" value="0"> الحيوان</label>
+</div>
+
+<div class="question">
+<span class="q-title">20. التغير الفيزيائي:</span>
+<label><input type="radio" name="q20" value="1"> لا ينتج مادة جديدة</label>
+<label><input type="radio" name="q20" value="0"> ينتج مادة جديدة</label>
+</div>
+
+<button type="button" onclick="calcResult()">عرض النتيجة</button>
+
+<div id="result" class="result"></div>
+
+</form>
+</div>
+
+<script>
+function calcResult(){
+let score = 0;
+let total = 20;
+
+for(let i=1;i<=total;i++){
+let q = document.getElementsByName("q"+i);
+for(let j=0;j<q.length;j++){
+if(q[j].checked){
+score += parseInt(q[j].value);
+}
+}
+}
+
+let message = "";
+
+if(score >= 18){
+message = "🌟 ممتاز يا بطل!";
+}else if(score >= 14){
+message = "👏 شاطر جدًا!";
+}else if(score >= 10){
+message = "👍 كويس، حاول تذاكر أكتر";
+}else{
+message = "📚 لازم تراجع الدروس تاني";
+}
+
+document.getElementById("result").innerHTML =
+"درجتك: " + score + " من 20 <br>" + message;
+}
+</script>
+
+</body>
+</html>

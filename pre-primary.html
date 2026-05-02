@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الاختبار القبلي</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+body{
+font-family:Cairo;
+background: linear-gradient(135deg, #667eea, #764ba2);
+padding:20px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+text-align:center;
+color:#667eea;
+margin-bottom:30px;
+font-size:30px;
+}
+
+/* شكل السؤال */
+.question{
+margin:20px 0;
+padding:20px;
+background: linear-gradient(135deg, #f6f9ff, #eef3ff);
+border-radius:15px;
+font-size:20px;
+font-weight:bold;
+border-right:6px solid #667eea;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+transition:0.3s;
+}
+
+.question:hover{
+transform:scale(1.02);
+}
+
+/* عنوان السؤال */
+.q-title{
+color:#667eea;
+font-size:22px;
+display:block;
+margin-bottom:10px;
+}
+
+/* الاختيارات */
+label{
+display:block;
+background:white;
+padding:10px;
+margin:8px 0;
+border-radius:10px;
+cursor:pointer;
+transition:0.3s;
+}
+
+label:hover{
+background:#667eea;
+color:white;
+}
+
+/* الراديو */
+input[type="radio"]{
+margin-left:10px;
+transform:scale(1.3);
+}
+
+/* زر */
+button{
+margin-top:30px;
+padding:15px;
+width:100%;
+border:none;
+border-radius:15px;
+background: linear-gradient(135deg, #667eea, #764ba2);
+color:white;
+font-size:20px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h1>📝 الاختبار القبلي</h1>
+
+<form>
+
+<!-- صح وغلط -->
+<div class="question">
+<span class="q-title">1. النظام هو مجموعة أجزاء مرتبطة</span>
+<label><input type="radio" name="q1"> صح</label>
+<label><input type="radio" name="q1"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">2. الطاقة لا تتحول</span>
+<label><input type="radio" name="q2"> صح</label>
+<label><input type="radio" name="q2"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">3. الماء مادة</span>
+<label><input type="radio" name="q3"> صح</label>
+<label><input type="radio" name="q3"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">4. النباتات لا تتنفس</span>
+<label><input type="radio" name="q4"> صح</label>
+<label><input type="radio" name="q4"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">5. الشمس مصدر طاقة</span>
+<label><input type="radio" name="q5"> صح</label>
+<label><input type="radio" name="q5"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">6. الهواء ليس مادة</span>
+<label><input type="radio" name="q6"> صح</label>
+<label><input type="radio" name="q6"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">7. الجسم نظام</span>
+<label><input type="radio" name="q7"> صح</label>
+<label><input type="radio" name="q7"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">8. الحركة نوع طاقة</span>
+<label><input type="radio" name="q8"> صح</label>
+<label><input type="radio" name="q8"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">9. القمر يضيء بنفسه</span>
+<label><input type="radio" name="q9"> صح</label>
+<label><input type="radio" name="q9"> غلط</label>
+</div>
+
+<div class="question">
+<span class="q-title">10. الكائنات الحية تنمو</span>
+<label><input type="radio" name="q10"> صح</label>
+<label><input type="radio" name="q10"> غلط</label>
+</div>
+
+<!-- اختياري -->
+<div class="question">
+<span class="q-title">11. المدخلات هي:</span>
+<label><input type="radio" name="q11"> ما يدخل للنظام</label>
+<label><input type="radio" name="q11"> النتائج</label>
+</div>
+
+<div class="question">
+<span class="q-title">12. الجهاز المسؤول عن التنفس:</span>
+<label><input type="radio" name="q12"> الجهاز التنفسي</label>
+<label><input type="radio" name="q12"> الجهاز العصبي</label>
+</div>
+
+<div class="question">
+<span class="q-title">13. الطاقة الضوئية تأتي من:</span>
+<label><input type="radio" name="q13"> الشمس</label>
+<label><input type="radio" name="q13"> الماء</label>
+</div>
+
+<div class="question">
+<span class="q-title">14. المادة لها:</span>
+<label><input type="radio" name="q14"> كتلة وحجم</label>
+<label><input type="radio" name="q14"> كتلة فقط</label>
+</div>
+
+<div class="question">
+<span class="q-title">15. الحيوان:</span>
+<label><input type="radio" name="q15"> يعتمد على غيره</label>
+<label><input type="radio" name="q15"> يصنع غذاءه</label>
+</div>
+
+<div class="question">
+<span class="q-title">16. الحالة الغازية:</span>
+<label><input type="radio" name="q16"> غير ثابتة</label>
+<label><input type="radio" name="q16"> ثابتة</label>
+</div>
+
+<div class="question">
+<span class="q-title">17. القلب:</span>
+<label><input type="radio" name="q17"> يضخ الدم</label>
+<label><input type="radio" name="q17"> يهضم الطعام</label>
+</div>
+
+<div class="question">
+<span class="q-title">18. الشمس:</span>
+<label><input type="radio" name="q18"> نجم</label>
+<label><input type="radio" name="q18"> كوكب</label>
+</div>
+
+<div class="question">
+<span class="q-title">19. السلسلة الغذائية تبدأ بـ:</span>
+<label><input type="radio" name="q19"> النبات</label>
+<label><input type="radio" name="q19"> الحيوان</label>
+</div>
+
+<div class="question">
+<span class="q-title">20. التغير الفيزيائي:</span>
+<label><input type="radio" name="q20"> لا ينتج مادة جديدة</label>
+<label><input type="radio" name="q20"> ينتج مادة جديدة</label>
+</div>
+
+<button type="button">إنهاء الاختبار</button>
+
+</form>
+</div>
+
+</body>
+</html>

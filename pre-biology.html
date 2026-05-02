@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاختبار القبلي - منهج الأحياء المطور</title>
+    <style>
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #4caf50;
+            --accent-color: #81c784;
+            --bg-color: #f1f8e9;
+            --text-color: #1b5e20;
+            --white: #ffffff;
+            --shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            direction: rtl;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+            color: white;
+            padding: 4rem 1rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .progress-bar {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .progress-fill {
+            width: 100%;
+            height: 10px;
+            background: #e0e0e0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar-inner {
+            height: 100%;
+            background: linear-gradient(90deg, #2e7d32, #4caf50);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .test-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .question-block {
+            margin-bottom: 2.5rem;
+            padding-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .question-block:last-child {
+            border-bottom: none;
+        }
+
+        .question-number {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            display: inline-block;
+            margin-bottom: 0.8rem;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .question {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: var(--text-color);
+            margin-bottom: 1.2rem;
+            line-height: 1.6;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+
+        .option-btn {
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            text-align: right;
+            font-size: 1rem;
+            transition: all 0.2s;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-color);
+        }
+
+        .option-btn:hover {
+            background: #f5f5f5;
+            border-color: var(--secondary-color);
+        }
+
+        .option-btn input[type="radio"] {
+            margin-left: 10px;
+            cursor: pointer;
+        }
+
+        .option-btn input[type="radio"]:checked + span {
+            color: var(--primary-color);
+            font-weight: bold;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .btn-submit {
+            background: linear-gradient(45deg, #ff9800, #ffb74d);
+            color: white;
+            width: 100%;
+            margin-top: 2rem;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+
+        .result-box {
+            display: none;
+            background: linear-gradient(135deg, #2e7d32 0%, #4caf50 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            margin-top: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-score {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .result-message {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(45deg, #ff9800, #ffb74d);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+            padding: 0.8rem 1.5rem;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8rem;
+            }
+
+            .container {
+                padding: 0 0.5rem;
+            }
+
+            .test-form {
+                padding: 1.5rem;
+            }
+
+            .result-score {
+                font-size: 2rem;
+            }
+
+            .result-actions {
+                flex-direction: column;
+            }
+
+            .btn-primary, .btn-secondary {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>الاختبار القبلي</h1>
+    <p>قيّم معلوماتك قبل البدء في دراسة منهج الأحياء المطور</p>
+</header>
+
+<div class="container">
+    <div class="progress-bar">
+        <div class="progress-info">
+            <span>الأسئلة المجابة: <span id="answeredCount">0</span> من 20</span>
+            <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-fill">
+            <div class="progress-bar-inner" id="progressBar"></div>
+        </div>
+    </div>
+
+    <form class="test-form" id="preTestForm">
+        <!-- Question 1 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 1</span>
+            <p class="question">ما هي الوحدة البنائية والوظيفية لجميع الكائنات الحية؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q1" value="0" onchange="updateProgress()"> <span>النسيج</span></label>
+                <label class="option-btn"><input type="radio" name="q1" value="1" onchange="updateProgress()"> <span>الخلية</span></label>
+                <label class="option-btn"><input type="radio" name="q1" value="0" onchange="updateProgress()"> <span>العضو</span></label>
+            </div>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 2</span>
+            <p class="question">أي من التالي يعتبر من مكونات الهيكل المحوري في الإنسان؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q2" value="0" onchange="updateProgress()"> <span>عظام الحوض</span></label>
+                <label class="option-btn"><input type="radio" name="q2" value="1" onchange="updateProgress()"> <span>العمود الفقري</span></label>
+                <label class="option-btn"><input type="radio" name="q2" value="0" onchange="updateProgress()"> <span>عظام الفخذ</span></label>
+            </div>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 3</span>
+            <p class="question">ما هو الجزيء المسؤول عن نقل الصفات الوراثية؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q3" value="1" onchange="updateProgress()"> <span>DNA</span></label>
+                <label class="option-btn"><input type="radio" name="q3" value="0" onchange="updateProgress()"> <span>البروتين</span></label>
+                <label class="option-btn"><input type="radio" name="q3" value="0" onchange="updateProgress()"> <span>الكربوهيدرات</span></label>
+            </div>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 4</span>
+            <p class="question">ما هي وظيفة الميتوكوندريا في الخلية؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q4" value="1" onchange="updateProgress()"> <span>إنتاج الطاقة</span></label>
+                <label class="option-btn"><input type="radio" name="q4" value="0" onchange="updateProgress()"> <span>تخزين الماء</span></label>
+                <label class="option-btn"><input type="radio" name="q4" value="0" onchange="updateProgress()"> <span>تصنيع البروتينات</span></label>
+            </div>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 5</span>
+            <p class="question">أي من الغدد التالية تسمى "سيدة الغدد"؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q5" value="0" onchange="updateProgress()"> <span>الدرقية</span></label>
+                <label class="option-btn"><input type="radio" name="q5" value="1" onchange="updateProgress()"> <span>النخامية</span></label>
+                <label class="option-btn"><input type="radio" name="q5" value="0" onchange="updateProgress()"> <span>الكظرية</span></label>
+            </div>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 6</span>
+            <p class="question">ما هو الهرمون المسؤول عن تنظيم مستوى السكر في الدم؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q6" value="0" onchange="updateProgress()"> <span>الثيروكسين</span></label>
+                <label class="option-btn"><input type="radio" name="q6" value="1" onchange="updateProgress()"> <span>الأنسولين</span></label>
+                <label class="option-btn"><input type="radio" name="q6" value="0" onchange="updateProgress()"> <span>الأدرينالين</span></label>
+            </div>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 7</span>
+            <p class="question">من عيوب التكاثر اللاجنسي:</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q7" value="0" onchange="updateProgress()"> <span>البطء الشديد</span></label>
+                <label class="option-btn"><input type="radio" name="q7" value="0" onchange="updateProgress()"> <span>الحاجة لشريك</span></label>
+                <label class="option-btn"><input type="radio" name="q7" value="1" onchange="updateProgress()"> <span>عدم وجود تنوع وراثي</span></label>
+            </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 8</span>
+            <p class="question">ما هي أهم ميزة للتكاثر الجنسي؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q8" value="0" onchange="updateProgress()"> <span>السرعة</span></label>
+                <label class="option-btn"><input type="radio" name="q8" value="0" onchange="updateProgress()"> <span>إنتاج أعداد ضخمة</span></label>
+                <label class="option-btn"><input type="radio" name="q8" value="1" onchange="updateProgress()"> <span>التنوع الوراثي</span></label>
+            </div>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 9</span>
+            <p class="question">أي نوع من RNA ينقل الأحماض الأمينية؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q9" value="0" onchange="updateProgress()"> <span>mRNA</span></label>
+                <label class="option-btn"><input type="radio" name="q9" value="1" onchange="updateProgress()"> <span>tRNA</span></label>
+                <label class="option-btn"><input type="radio" name="q9" value="0" onchange="updateProgress()"> <span>rRNA</span></label>
+            </div>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 10</span>
+            <p class="question">تتم عملية الترجمة لتكوين البروتين في:</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q10" value="0" onchange="updateProgress()"> <span>النواة</span></label>
+                <label class="option-btn"><input type="radio" name="q10" value="1" onchange="updateProgress()"> <span>الريبوسومات</span></label>
+                <label class="option-btn"><input type="radio" name="q10" value="0" onchange="updateProgress()"> <span>الميتوكوندريا</span></label>
+            </div>
+        </div>
+
+        <!-- Question 11 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 11</span>
+            <p class="question">من المكونات غير الحية في النظام البيئي:</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q11" value="0" onchange="updateProgress()"> <span>البكتيريا</span></label>
+                <label class="option-btn"><input type="radio" name="q11" value="1" onchange="updateProgress()"> <span>التربة</span></label>
+                <label class="option-btn"><input type="radio" name="q11" value="0" onchange="updateProgress()"> <span>الأشجار</span></label>
+            </div>
+        </div>
+
+        <!-- Question 12 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 12</span>
+            <p class="question">تبدأ السلسلة الغذائية دائماً بـ:</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q12" value="0" onchange="updateProgress()"> <span>مستهلكات</span></label>
+                <label class="option-btn"><input type="radio" name="q12" value="0" onchange="updateProgress()"> <span>محللات</span></label>
+                <label class="option-btn"><input type="radio" name="q12" value="1" onchange="updateProgress()"> <span>منتجات (نباتات)</span></label>
+            </div>
+        </div>
+
+        <!-- Question 13 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 13</span>
+            <p class="question">من أسباب اختلال التوازن البيئي:</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q13" value="0" onchange="updateProgress()"> <span>التشجير</span></label>
+                <label class="option-btn"><input type="radio" name="q13" value="1" onchange="updateProgress()"> <span>التلوث</span></label>
+                <label class="option-btn"><input type="radio" name="q13" value="0" onchange="updateProgress()"> <span>إعادة التدوير</span></label>
+            </div>
+        </div>
+
+        <!-- Question 14 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 14</span>
+            <p class="question">ما هي وظيفة الكلوروفيل في النبات؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q14" value="1" onchange="updateProgress()"> <span>امتصاص الضوء</span></label>
+                <label class="option-btn"><input type="radio" name="q14" value="0" onchange="updateProgress()"> <span>امتصاص الماء</span></label>
+                <label class="option-btn"><input type="radio" name="q14" value="0" onchange="updateProgress()"> <span>امتصاص الأملاح</span></label>
+            </div>
+        </div>
+
+        <!-- Question 15 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 15</span>
+            <p class="question">كم عدد كروموسومات الإنسان؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q15" value="0" onchange="updateProgress()"> <span>23</span></label>
+                <label class="option-btn"><input type="radio" name="q15" value="1" onchange="updateProgress()"> <span>46</span></label>
+                <label class="option-btn"><input type="radio" name="q15" value="0" onchange="updateProgress()"> <span>92</span></label>
+            </div>
+        </div>
+
+        <!-- Question 16 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 16</span>
+            <p class="question">ما هو دور الأنزيمات في الجسم؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q16" value="1" onchange="updateProgress()"> <span>تسريع التفاعلات الكيميائية</span></label>
+                <label class="option-btn"><input type="radio" name="q16" value="0" onchange="updateProgress()"> <span>نقل الأكسجين</span></label>
+                <label class="option-btn"><input type="radio" name="q16" value="0" onchange="updateProgress()"> <span>تخزين الطاقة</span></label>
+            </div>
+        </div>
+
+        <!-- Question 17 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 17</span>
+            <p class="question">ما هي وظيفة الجهاز العصبي؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q17" value="0" onchange="updateProgress()"> <span>نقل الأكسجين</span></label>
+                <label class="option-btn"><input type="radio" name="q17" value="1" onchange="updateProgress()"> <span>نقل الإشارات والتحكم في الجسم</span></label>
+                <label class="option-btn"><input type="radio" name="q17" value="0" onchange="updateProgress()"> <span>تصفية الفضلات</span></label>
+            </div>
+        </div>
+
+        <!-- Question 18 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 18</span>
+            <p class="question">ما هو دور الجهاز المناعي؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q18" value="0" onchange="updateProgress()"> <span>نقل الغذاء</span></label>
+                <label class="option-btn"><input type="radio" name="q18" value="1" onchange="updateProgress()"> <span>حماية الجسم من الأمراض</span></label>
+                <label class="option-btn"><input type="radio" name="q18" value="0" onchange="updateProgress()"> <span>تنظيم درجة الحرارة</span></label>
+            </div>
+        </div>
+
+        <!-- Question 19 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 19</span>
+            <p class="question">ما هي وظيفة الجهاز الهضمي؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q19" value="1" onchange="updateProgress()"> <span>تكسير الطعام وامتصاص المغذيات</span></label>
+                <label class="option-btn"><input type="radio" name="q19" value="0" onchange="updateProgress()"> <span>نقل الدم</span></label>
+                <label class="option-btn"><input type="radio" name="q19" value="0" onchange="updateProgress()"> <span>تنقية الهواء</span></label>
+            </div>
+        </div>
+
+        <!-- Question 20 -->
+        <div class="question-block">
+            <span class="question-number">السؤال 20</span>
+            <p class="question">ما هي وظيفة الجهاز التنفسي؟</p>
+            <div class="options">
+                <label class="option-btn"><input type="radio" name="q20" value="1" onchange="updateProgress()"> <span>تبادل الأكسجين وثاني أكسيد الكربون</span></label>
+                <label class="option-btn"><input type="radio" name="q20" value="0" onchange="updateProgress()"> <span>تكسير الطعام</span></label>
+                <label class="option-btn"><input type="radio" name="q20" value="0" onchange="updateProgress()"> <span>نقل الدم</span></label>
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-submit" onclick="submitPreTest()">إنهاء الاختبار ورؤية النتيجة</button>
+    </form>
+
+    <div class="result-box" id="resultBox"></div>
+</div>
+
+<footer>
+    <p>منهج الأحياء المطور &copy; 2024 - جميع الحقوق محفوظة</p>
+</footer>
+
+<script>
+function updateProgress() {
+    let answered = 0;
+    for (let i = 1; i <= 20; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected) answered++;
+    }
+    const percentage = Math.round((answered / 20) * 100);
+    document.getElementById('answeredCount').textContent = answered;
+    document.getElementById('progressPercent').textContent = percentage + '%';
+    document.getElementById('progressBar').style.width = percentage + '%';
+}
+
+function submitPreTest() {
+    let score = 0;
+    for (let i = 1; i <= 20; i++) {
+        const selected = document.querySelector(`input[name="q${i}"]:checked`);
+        if (selected && selected.value === '1') {
+            score++;
+        }
+    }
+
+    const percentage = Math.round((score / 20) * 100);
+    const resultBox = document.getElementById('resultBox');
+    
+    let message = '';
+    if (percentage === 100) {
+        message = '🌟 ممتاز جداً! أنت نجم!';
+    } else if (percentage >= 80) {
+        message = '👏 ممتاز! أداؤك جيد جداً!';
+    } else if (percentage >= 60) {
+        message = '😊 جيد! استمر في الدراسة!';
+    } else if (percentage >= 40) {
+        message = '💪 لا تستسلم! هناك مجال للتحسن!';
+    } else {
+        message = '📚 ابدأ بدراسة المحتوى بعناية!';
+    }
+
+    resultBox.innerHTML = `
+        <div class="result-score">${score}/20</div>
+        <div class="result-message">
+            النسبة المئوية: ${percentage}%<br><br>
+            ${message}<br><br>
+            الآن يمكنك البدء في دراسة المحتوى التعليمي!
+        </div>
+        <div class="result-actions">
+            <button onclick="window.location.href='biology.html'" class="btn btn-primary">الانتقال إلى المحتوى التعليمي</button>
+            <button onclick="location.reload()" class="btn btn-secondary">إعادة الاختبار</button>
+        </div>
+    `;
+    resultBox.style.display = 'block';
+    resultBox.scrollIntoView({ behavior: 'smooth' });
+}
+</script>
+
+</body>

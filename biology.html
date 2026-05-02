@@ -1,0 +1,2101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منهج الأحياء المطور   </title>
+    <style>
+        /* CSS التنسيقات */
+        :root {
+            --primary-color: #2e7d32;
+            --secondary-color: #4caf50;
+            --accent-color: #81c784;
+            --bg-color: #f1f8e9;
+            --text-color: #1b5e20;
+            --white: #ffffff;
+            --shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            direction: rtl;
+            line-height: 1.6;
+        }
+
+    header {
+    background-image: url("images/biology.jpeg");
+    background-size:45%;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    color: white;
+    padding: 4rem 1rem; 
+    text-align: center;
+}
+
+        header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+        header p { font-size: 1.2rem; opacity: 0.9; }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn-pre { background-color: #ff9800; color: white; }
+        .btn-post { background-color: #f44336; color: white; }
+        .btn-pre:hover, .btn-post:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .unit-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border-right: 10px solid var(--primary-color);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .unit-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+        }
+
+        .unit-card h2 {
+            margin-bottom: 1.5rem;
+            color: var(--primary-color);
+            font-size: 1.5rem;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0.5rem;
+        }
+
+        .lessons-list {
+            list-style: none;
+        }
+
+        .lesson-item {
+            background: #f9fdf9;
+            margin: 0.8rem 0;
+            padding: 1rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid #e0eee0;
+            display: flex;
+            align-items: center;
+        }
+
+        .lesson-item::before {
+            content: '📖';
+            margin-left: 10px;
+        }
+
+        .lesson-item:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: scale(1.02);
+        }
+
+        /* Modal Styles */
+       .modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    
+    background-color: rgba(0,0,0,0.6); /* بدل 0.8 عشان ميبقاش غامق زيادة */
+    
+    overflow-y: auto;
+}
+
+      .modal-content {
+      background: linear-gradient(135deg, #bfe3ff, #d9f5e3, #f8fbff);
+    min-height: 100vh;
+    font-family: 'Cairo', sans-serif;
+
+   width: 100%;
+height: 100%;
+
+margin: 0;
+padding: 30px;
+
+border-radius: 0;
+overflow-y: auto;
+    border-radius: 15px;
+    height: auto; /* مهم جدا */
+    min-height: 100%;
+}
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            position: absolute;
+            left: 25px;
+            top: 20px;
+            font-size: 35px;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.2s;
+        }
+
+        .close:hover { color: #f44336; }
+
+        /* Quiz Styles */
+        .quiz-section {
+            margin-top: 2.5rem;
+            padding: 2rem;
+            background: #fff9f0;
+            border-radius: 20px;
+            border: 2px dashed #ff9800;
+        }
+
+        .quiz-section h3 { color: #e65100; margin-bottom: 1rem; display: flex; align-items: center; }
+        .quiz-section h3::before { content: '💡'; margin-left: 8px; }
+
+        .question { margin-bottom: 1.5rem; font-weight: bold; font-size: 1.2rem; }
+        .options { display: flex; flex-direction: column; gap: 0.8rem; }
+        
+        .option-btn {
+            padding: 1rem;
+            border: 2px solid #ffe0b2;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            text-align: right;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover { background: #fff3e0; border-color: #ffb74d; }
+        .correct { background-color: #c8e6c9 !important; border-color: #4caf50 !important; color: #1b5e20; font-weight: bold; }
+        .wrong { background-color: #ffcdd2 !important; border-color: #f44336 !important; color: #b71c1c; }
+
+        footer {
+            text-align: center;
+            padding: 3rem;
+            margin-top: 4rem;
+            background: #1b5e20;
+            color: white;
+        }
+
+        /* Test Pages Styles (Hidden by default) */
+        .test-page {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
+
+        .question-block { margin-bottom: 2rem; border-bottom: 1px solid #eee; padding-bottom: 1.5rem; }
+        .result-box { display: none; margin-top: 2rem; padding: 2rem; border-radius: 15px; text-align: center; font-size: 1.4rem; font-weight: bold; }
+  body {
+    font-family: 'Cairo', sans-serif;
+    font-size: 18px;
+    line-height: 1.8;
+    color: #333;
+}
+
+h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #2e7d32;
+    margin-bottom: 20px;
+}
+
+h2 {
+    font-size: 24px;
+    font-weight: 600;
+    margin-top: 20px;
+    color: #1b5e20;
+}
+
+p {
+    font-size: 19px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+.lesson-img {
+    width: 100%;
+    max-width: 400px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 15px;
+
+    /* بوردر ملون شيك */
+    border: 4px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #4caf50, #81c784) border-box;
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+
+    /* حركة ناعمة */
+    transition: all 0.3s ease;
+}
+
+/* لما الماوس ييجي عليها */
+.lesson-img:hover {
+    transform: scale(1.05); /* تكبير بسيط */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+.lesson-img {
+    width: 250px;
+    display: block;
+    margin: 10px auto 10px 0; /* يخليها شمال */
+    border-radius: 15px;
+
+    border: 4px solid transparent;
+    background: linear-gradient(white, white) padding-box,
+                linear-gradient(135deg, #4caf50, #81c784) border-box;
+
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.lesson-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px; /* مسافة بسيطة بس */}
+   
+    .lesson-box {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+
+    flex-direction: row-reverse; /* 👈 ده السطر المهم */
+}
+
+.lesson-text {
+    flex: 1;
+    line-height: 1.8;
+}
+
+.img-box {
+    flex: 1;
+    text-align: center;
+}
+
+/* الصورة */
+.lesson-img3 {
+    width: 400px;
+    border-radius: 20px;
+    border: 4px solid #4CAF50;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    transition: 0.5s;
+}
+
+/* تأثير عند الوقوف */
+.lesson-img3:hover {
+    transform: scale(1.1) rotate(2deg);
+}
+
+/* انيميشن حركة */
+.special {
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+ .img4 {
+    width: 340px;
+    border-radius: 30px;
+
+    /* بوردر متدرج شيك */
+    border: 6px solid transparent;
+    background: linear-gradient(#fff,#fff) padding-box,
+                linear-gradient(135deg,#00c6ff,#0072ff,#4facfe) border-box;
+
+    /* ظل ناعم */
+    box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+
+    transition: 0.4s;
+}
+
+/* حركة عند الماوس */
+.img4:hover {
+    transform: scale(1.12) rotate(-2deg);
+}
+
+/* أنيميشن مختلف */
+.special2 {
+    animation: float2 4s ease-in-out infinite;
+}
+
+@keyframes float2 {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0); }
+}
+.img5 {
+    width: 340px;
+    border-radius: 50px 10px 50px 10px; /* شكل مختلف */
+
+    border: 5px solid #ff9800;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: 0.4s;
+}
+
+/* حركة عند الماوس */
+.img5:hover {
+    transform: scale(1.1) rotate(2deg);
+    box-shadow: 0 20px 40px rgba(255,152,0,0.5);
+}
+
+/* أنيميشن دخول */
+.special3 {
+    animation: slideIn 1s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+.img6 {
+    width: 340px;
+
+    /* شكل مختلف */
+    border-radius: 20px 50px 20px 50px;
+
+    /* لون بنفسجي جذاب */
+    border: 5px solid #9c27b0;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: 0.4s;
+}
+
+/* حركة عند الماوس */
+.img6:hover {
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 20px 40px rgba(156,39,176,0.5);
+}
+
+/* أنيميشن حركة خفيفة */
+.special4 {
+    animation: float3 3s ease-in-out infinite;
+}
+
+@keyframes float3 {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+.img7 {
+    width: 320px;
+    border-radius: 25px;
+
+    border: 5px solid transparent;
+    background: linear-gradient(#fff,#fff) padding-box,
+                linear-gradient(135deg,#ff4081,#ff80ab,#f50057) border-box;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: 0.4s;
+}
+
+/* الصورة التانية أصغر */
+.img7.small {
+    width: 260px;
+}
+
+/* حركة عند الماوس */
+.img7:hover {
+    transform: scale(1.1) rotate(1deg);
+}
+
+/* أنيميشن ناعم */
+.special5 {
+    animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.img8 {
+    width: 330px;
+
+    border-radius: 50% 20% 50% 20%; /* شكل مميز */
+
+    border: 5px solid transparent;
+    background: linear-gradient(#fff,#fff) padding-box,
+                linear-gradient(135deg,#00bcd4,#4dd0e1,#00acc1) border-box;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: 0.4s;
+}
+
+/* حركة عند الماوس */
+.img8:hover {
+    transform: scale(1.1) rotate(2deg);
+}
+
+/* أنيميشن حركة */
+.special6 {
+    animation: float4 3s ease-in-out infinite;
+}
+
+@keyframes float4 {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-14px); }
+    100% { transform: translateY(0); }
+}
+.img9 {
+    width: 330px;
+
+    /* شكل مختلف */
+    border-radius: 15px 60px 15px 60px;
+
+    border: 5px solid #e91e63;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: 0.4s;
+}
+
+/* حركة عند الماوس */
+.img9:hover {
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 20px 40px rgba(233,30,99,0.5);
+}
+
+/* أنيميشن مميز */
+.special7 {
+    animation: zoomIn 1s ease;
+}
+
+@keyframes zoomIn {
+    from {
+        transform: scale(0.7);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+.img10 {
+    width: 340px;
+
+    /* شكل مميز */
+    border-radius: 50px;
+
+    border: 5px solid transparent;
+    background: linear-gradient(#fff,#fff) padding-box,
+                linear-gradient(135deg,#673ab7,#9c27b0,#3f51b5) border-box;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: 0.4s;
+}
+
+/* حركة عند الماوس */
+.img10:hover {
+    transform: scale(1.1) rotate(2deg);
+}
+
+/* أنيميشن DNA لطيف */
+.special8 {
+    animation: dnaMove 3s ease-in-out infinite;
+}
+
+@keyframes dnaMove {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(2deg); }
+    100% { transform: rotate(0deg); }
+}
+.img11 {
+    width: 340px;
+
+    /* شكل مختلف */
+    border-radius: 20px 60px 60px 20px;
+
+    border: 5px solid transparent;
+    background: linear-gradient(#fff,#fff) padding-box,
+                linear-gradient(135deg,#ff5722,#ff9800,#ffc107) border-box;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: 0.4s;
+}
+
+/* حركة عند الماوس */
+.img11:hover {
+    transform: scale(1.1) rotate(-2deg);
+}
+
+/* أنيميشن مميز */
+.special9 {
+    animation: slideUp 1s ease;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.img12 {
+    width: 340px;
+
+    /* شكل مختلف */
+    border-radius: 60px 20px 60px 20px;
+
+    border: 5px solid transparent;
+    background: linear-gradient(#fff,#fff) padding-box,
+                linear-gradient(135deg,#009688,#4db6ac,#80cbc4) border-box;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: 0.4s;
+}
+
+/* حركة عند الماوس */
+.img12:hover {
+    transform: scale(1.1) rotate(2deg);
+}
+
+/* أنيميشن لطيف */
+.special10 {
+    animation: fadeIn 1s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+.img13 {
+    width: 340px;
+
+    /* شكل مختلف */
+    border-radius: 30px 30px 70px 70px;
+
+    border: 5px solid transparent;
+    background: linear-gradient(#fff,#fff) padding-box,
+                linear-gradient(135deg,#ff1744,#ff5252,#ff8a80) border-box;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: 0.4s;
+}
+
+/* حركة عند الماوس */
+.img13:hover {
+    transform: scale(1.1) rotate(-1deg);
+}
+
+/* أنيميشن دخول */
+.special11 {
+    animation: slideFade 1s ease;
+}
+
+@keyframes slideFade {
+    from {
+        opacity: 0;
+        transform: translateX(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+.img14 {
+    width: 340px;
+
+    /* شكل طبيعي */
+    border-radius: 50% 30% 50% 30%;
+
+    border: 5px solid transparent;
+    background: linear-gradient(#fff,#fff) padding-box,
+                linear-gradient(135deg,#4caf50,#8bc34a,#cddc39) border-box;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: 0.4s;
+}
+
+/* حركة عند الماوس */
+.img14:hover {
+    transform: scale(1.1);
+}
+
+/* أنيميشن لطيف */
+.special12 {
+    animation: ecoMove 3s ease-in-out infinite;
+}
+
+@keyframes ecoMove {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+.img15 {
+    width: 340px;
+
+    /* شكل مميز */
+    border-radius: 40px 10px 40px 10px;
+
+    border: 5px solid transparent;
+    background: linear-gradient(#fff,#fff) padding-box,
+                linear-gradient(135deg,#8bc34a,#cddc39,#ffeb3b) border-box;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: 0.4s;
+}
+
+/* حركة عند الماوس */
+.img15:hover {
+    transform: scale(1.1) rotate(1deg);
+}
+
+/* أنيميشن */
+.special13 {
+    animation: swing 2s ease-in-out infinite;
+}
+
+@keyframes swing {
+    0% { transform: rotate(0deg); }
+    50% { transform: rotate(2deg); }
+    100% { transform: rotate(0deg); }
+}
+.img16 {
+    width: 340px;
+
+    /* شكل مميز */
+    border-radius: 30px 60px 30px 60px;
+
+    border: 5px solid transparent;
+    background: linear-gradient(#fff,#fff) padding-box,
+                linear-gradient(135deg,#2e7d32,#66bb6a,#a5d6a7) border-box;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+    transition: 0.4s;
+}
+
+/* حركة عند الماوس */
+.img16:hover {
+    transform: scale(1.1);
+}
+
+/* أنيميشن هادي */
+.special14 {
+    animation: floatEco 3s ease-in-out infinite;
+}
+
+@keyframes floatEco {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0); }
+}
+
+.btn-pre {
+    display: block;
+    margin: -30px auto 20px auto; /* يطلع لفوق ويتوسط */
+}
+
+.btn-post {
+    display: block;
+    margin: 40px auto 0 auto; /* ينزل لتحت ويتوسط */
+}
+
+  </style>
+</head>
+<body>
+
+    <div id="mainView">
+               <header>
+            <h1></h1>
+            <p> </p>
+        </header>
+
+<div class="container">
+
+    <!-- الأزرار -->
+    <button class="btn btn-pre" onclick="window.location.href='pre-biology.html'">
+        الاختبار القبلي
+    </button>
+
+<!-- الوحدات -->
+    <div class="units-grid" id="unitsGrid"></div>
+
+    <button class="btn btn-post" onclick="window.location.href='post-biology.html'">
+        الاختبار البعدي
+    </button>
+
+  
+
+</div>
+       
+        </div>
+    </div>
+
+    <!-- صفحة الاختبار القبلي -->
+    <div id="preTestView" class="container test-page">
+        <button onclick="showMain()" class="btn" style="background: #666; color: white; margin-bottom: 2rem;">العودة للرئيسية</button>
+        <h1 style="margin-bottom: 1rem; color: var(--primary-color);">الاختبار القبلي</h1>
+        <p style="margin-bottom: 2rem;">قيم مستواك قبل البدء في دراسة المنهج</p>
+        
+        <form id="preQuizForm">
+            <div class="question-block">
+                <p class="question">1. ما هي الوحدة البنائية والوظيفية لجميع الكائنات الحية؟</p>
+                <div class="options">
+                    <label class="option-btn"><input type="radio" name="q1" value="0"> النسيج</label>
+                    <label class="option-btn"><input type="radio" name="q1" value="1"> الخلية</label>
+                    <label class="option-btn"><input type="radio" name="q1" value="0"> العضو</label>
+                </div>
+            </div>
+            <div class="question-block">
+                <p class="question">2. أي من التالي يعتبر من مكونات الهيكل المحوري في الإنسان؟</p>
+                <div class="options">
+                    <label class="option-btn"><input type="radio" name="q2" value="0"> عظام الحوض</label>
+                    <label class="option-btn"><input type="radio" name="q2" value="1"> العمود الفقري</label>
+                    <label class="option-btn"><input type="radio" name="q2" value="0"> عظام الفخذ</label>
+                </div>
+            </div>
+            <div class="question-block">
+                <p class="question">3. ما هو الجزيء المسؤول عن نقل الصفات الوراثية؟</p>
+                <div class="options">
+                    <label class="option-btn"><input type="radio" name="q3" value="1"> DNA</label>
+                    <label class="option-btn"><input type="radio" name="q3" value="0"> البروتين</label>
+                    <label class="option-btn"><input type="radio" name="q3" value="0"> الكربوهيدرات</label>
+                </div>
+            </div>
+            <button type="button" class="btn btn-pre" style="width: 100%;" onclick="calculateScore('pre')">إنهاء الاختبار ورؤية النتيجة</button>
+        </form>
+        <div id="preResultBox" class="result-box"></div>
+    </div>
+
+    <!-- صفحة الاختبار البعدي -->
+    <div id="postTestView" class="container test-page">
+        <button onclick="showMain()" class="btn" style="background: #666; color: white; margin-bottom: 2rem;">العودة للرئيسية</button>
+        <h1 style="margin-bottom: 1rem; color: #f44336;">الاختبار البعدي الشامل</h1>
+        <p style="margin-bottom: 2rem;">اختبر مدى استيعابك لكامل المنهج المطور</p>
+        
+        <form id="postQuizForm">
+            <div class="question-block">
+                <p class="question">1. أي من التالي يعتبر من أنواع المناعة البيوكيميائية في النبات؟</p>
+                <div class="options">
+                    <label class="option-btn"><input type="radio" name="q1" value="0"> تكوين الفلين</label>
+                    <label class="option-btn"><input type="radio" name="q1" value="1"> إنتاج الفينولات</label>
+                    <label class="option-btn"><input type="radio" name="q1" value="0"> ترسيب الصموغ</label>
+                </div>
+            </div>
+            <div class="question-block">
+                <p class="question">2. ما هو الهرمون المسؤول عن تنظيم مستوى الكالسيوم في الدم؟</p>
+                <div class="options">
+                    <label class="option-btn"><input type="radio" name="q2" value="1"> الباراثورمون</label>
+                    <label class="option-btn"><input type="radio" name="q2" value="0"> الأنسولين</label>
+                    <label class="option-btn"><input type="radio" name="q2" value="0"> الثيروكسين</label>
+                </div>
+            </div>
+            <div class="question-block">
+                <p class="question">3. أي نوع من الصخور يتكون نتيجة تبريد الماجما أو اللافا؟</p>
+                <div class="options">
+                    <label class="option-btn"><input type="radio" name="q3" value="1"> الصخور النارية</label>
+                    <label class="option-btn"><input type="radio" name="q3" value="0"> الصخور الرسوبية</label>
+                    <label class="option-btn"><input type="radio" name="q3" value="0"> الصخور المتحولة</label>
+                </div>
+            </div>
+            <button type="button" class="btn btn-post" style="width: 100%;" onclick="calculateScore('post')">إنهاء الاختبار ورؤية النتيجة</button>
+        </form>
+        <div id="postResultBox" class="result-box"></div>
+    </div>
+
+    <!-- Modal for Lesson Content -->
+    <div id="lessonModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <div id="modalBody">
+                <!-- محتوى الدرس سيظهر هنا -->
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p> &copy; 2026 - منهج الأحياء المطور للثانوية العامة</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.7;"></p>
+    </footer>
+
+    <script>
+        // بيانات المنهج الكاملة
+        const biologyData = [
+            {
+                id: 1,
+                title: "الفصل الأول: الدعامة والحركة",
+                lessons: [
+                    {
+                        title: "الدعامة في الكائنات الحية",
+
+                     content: `
+الدعامة تُعد من أهم الخصائص الأساسية للكائنات الحية، فهي التي تمنح الجسم الشكل الهندسي المحدد وتساعده على مقاومة تأثير الجاذبية والعوامل الخارجية. بدون وجود دعامة، لن يستطيع الكائن الحي الحفاظ على شكله أو أداء وظائفه الحيوية مثل الحركة أو التغذية، كما أنها تلعب دورًا مهمًا في حماية الأعضاء الداخلية.<br><br>
+
+<b>أنواع الدعامة بالتفصيل:</b><br><br>
+
+<div style="text-align:center;">
+
+    <img src="images/do.jpeg" 
+         style="
+         width:300px;
+         height:auto;
+         border-radius:20px;
+         border:4px solid #4caf50;
+         box-shadow:0 8px 20px rgba(0,0,0,0.2);
+
+         opacity:0;
+         transform:translateY(30px);
+         animation:fadeUp 1s ease forwards;
+
+         transition:0.3s;
+         "
+         onmouseover="this.style.transform='scale(1.05)'"
+         onmouseout="this.style.transform='scale(1)'"
+    >
+
+</div>
+
+<br>
+
+1. <b>الدعامة الداخلية:</b> توجد داخل الجسم (عظام أو غضاريف) مثل الإنسان والطيور. تتميز بأنها تنمو مع الكائن وتوفر مرونة كبيرة، كما تساعد على الحركة بسهولة.<br>
+
+2. <b>الدعامة الخارجية:</b> طبقة صلبة تغطي الجسم مثل الحشرات والقشريات. لا تنمو مع الجسم لذا يلجأ الكائن للانسلاخ، وتوفر حماية قوية من العوامل الخارجية.<br>
+
+3. <b>الدعامة الهيدروستاتيكية:</b> تعتمد على ضغط السوائل داخل الجسم مثل قنديل البحر ودودة الأرض، وتساعد الكائن على تغيير شكله والحركة في البيئة المحيطة.<br><br>
+
+<style>
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+</style>
+`,
+                        quiz: {
+                            question: "أي من الكائنات التالية يعتمد على الدعامة الهيدروستاتيكية؟",
+                            options: ["الإنسان", "قنديل البحر", "الحشرات", "الطيور"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        title: "الجهاز الهيكلي في الإنسان",
+                     content: `
+<div style="display:flex; align-items:flex-start; gap:15px; flex-direction:row-reverse;">
+
+    <img src="images/hikl.jpeg" 
+    style="
+    width:320px;
+    height:auto;
+    border-radius:20px;
+    border:4px solid #4caf50;
+    box-shadow:0 8px 20px rgba(0,0,0,0.2);
+    transition:0.3s;
+    "
+    onmouseover="this.style.transform='scale(1.05)'"
+    onmouseout="this.style.transform='scale(1)'"
+    >
+
+    <div style="flex:1; line-height:1.8;">
+        يتكون الهيكل العظمي في الإنسان البالغ من 206 عظمة. ينقسم إلى:<br><br>
+
+        1. <b>الهيكل المحوري:</b> الجمجمة، العمود الفقري، والقفص الصدري (لحماية الأعضاء الحيوية كالمخ والقلب).<br>  
+
+        2. <b>الهيكل الطرفي:</b> الأطراف العلوية والسفلية، والحزام الكتفي والحوضي (للحركة وحمل الأشياء).<br><br>  
+
+        <b>وظائف العظام:</b> دعم الجسم، حماية الأعضاء، إنتاج خلايا الدم في النخاع، وتخزين المعادن كالكالسيوم والفوسفور
+    </div>
+
+</div>
+`,
+                        quiz: {
+                            question: "كم عدد العظام في جسم الإنسان البالغ؟",
+                            options: ["150 عظمة", "206 عظمة", "300 عظمة", "250 عظمة"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        title: "العضلات",
+                        content:`   العضلات هي أنسجة قادرة على الانقباض والانبساط لإحداث الحركة. أنواعها:<br>
+                  <div style="text-align:center; margin:20px 0;">
+
+    <img src="images/العضلات.jpeg" 
+    style="
+    width:700px;
+    max-width:95%;
+    height:auto;
+    border-radius:25px;
+    border:5px solid #4caf50;
+    box-shadow:0 12px 30px rgba(0,0,0,0.3);
+    transition:0.4s;
+    "
+    onmouseover="this.style.transform='scale(1.15)'"
+    onmouseout="this.style.transform='scale(1)'"
+    >
+
+</div>
+</div>
+
+<div style="line-height:1.8; margin-top:15px;">
+                        1. <b>عضلات هيكلية:</b> إرادية ترتبط بالعظام (مثل عضلات اليد والقدم).<br>
+                        2. <b>عضلات ملساء:</b> لا إرادية توجد في الأعضاء الداخلية (مثل الأمعاء والأوعية الدموية).<br>
+                        3. <b>عضلة قلبية:</b> لا إرادية توجد في القلب فقط وتعمل باستمرار دون توقف.<br><br>
+                        تحدث الحركة نتيجة انقباض عضلة وانبساط أخرى في أزواج متعاكسة.`,
+                        quiz: {
+                            question: "أي من العضلات التالية تعتبر عضلات إرادية؟",
+                            options: ["عضلات الأمعاء", "عضلة القلب", "العضلات الهيكلية", "عضلات الأوعية الدموية"],
+                            answer: 2
+                        }
+                    },
+                    {
+                     title: "المفاصل",
+content: `
+<div style="display:flex; align-items:flex-start; gap:20px; flex-direction:row-reverse;">
+
+    <img src="images/mf.jpeg" 
+         style="
+         width:300px;
+         height:auto;
+         border-radius:20px;
+         border:4px solid #4caf50;
+         box-shadow:0 8px 20px rgba(0,0,0,0.2);
+         flex-shrink:0;
+
+         opacity:0;
+         transform:translateX(-40px);
+         animation:fadeMove 1s ease forwards;
+
+         transition:0.3s;
+         "
+         onmouseover="this.style.transform='scale(1.05)'"
+         onmouseout="this.style.transform='scale(1)'"
+    >
+
+    <div style="flex:1; line-height:1.8;">
+        المفصل هو نقطة اتصال بين عظمتين أو أكثر في جسم الإنسان، وهو المسؤول عن حركة الجسم ومرونته، كما يساعد على أداء الأنشطة اليومية بسهولة مثل المشي والكتابة.<br><br>
+
+        أنواعها:<br>
+        1. <b>مفاصل ثابتة:</b> لا تسمح بالحركة (مثل عظام الجمجمة)، وتعمل على حماية الأعضاء الحساسة مثل المخ.<br>
+
+        2. <b>مفاصل شبه متحركة:</b> تسمح بحركة محدودة (مثل فقرات العمود الفقري)، وتساعد على إعطاء الجسم بعض المرونة.<br>
+
+        3. <b>مفاصل متحركة:</b> تسمح بحركة واسعة (مثل الركبة والكتف)، وهي الأكثر انتشارًا في الجسم وتساعد على الحركة بحرية.<br><br>
+
+        تحتوي المفاصل على غضاريف لتقليل الاحتكاك بين العظام، وسائل زلالي يعمل على تسهيل الحركة ومنع تآكل العظام، مما يحافظ على صحة المفصل لفترة طويلة.
+    </div>
+
+</div>
+
+<style>
+@keyframes fadeMove {
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+</style>
+`,
+                        quiz: {
+                            question: "مفصل الركبة يعتبر من المفاصل:",
+                            options: ["الثابتة", "شبه المتحركة", "المتحركة", "الليفية"],
+                            answer: 2
+                        }
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "الفصل الثاني: التنسيق الهرموني",
+                lessons: [
+                    {
+                     title: "الهرمونات",
+title: "الهرمونات",
+content: `
+<div style="line-height:1.9;">
+
+الهرمونات مواد كيميائية تفرزها الغدد الصماء وتنتقل عبر الدم لتنظيم النمو والتمثيل الغذائي والتوازن الداخلي. تتميز بأنها تفرز بكميات ضئيلة جداً وتأثيرها قوي وطويل الأمد مقارنة بالجهاز العصبي السريع.<br><br>
+
+<!-- صورة بشكل مختلف (كارت في النص) -->
+<div style="
+    text-align:center;
+    margin:20px 0;
+">
+
+    <img src="images/hr.jpeg" 
+         style="
+         width:320px;
+         height:auto;
+         border-radius:25px;
+
+         border:5px solid transparent;
+         background:linear-gradient(white,white) padding-box,
+                    linear-gradient(135deg,#4caf50,#81c784,#a5d6a7) border-box;
+
+         box-shadow:0 10px 25px rgba(0,0,0,0.25);
+
+         opacity:0;
+         transform:scale(0.8);
+         animation:zoomIn 1s ease forwards;
+
+         transition:0.4s;
+         "
+         onmouseover="this.style.transform='scale(1.08)'"
+         onmouseout="this.style.transform='scale(1)'"
+    >
+
+</div>
+
+<b>أولاً: ما هي الهرمونات؟</b><br>
+الهرمونات هي نواقل كيميائية قوية تُفرز مباشرة في مجرى الدم بواسطة غدد خاصة تُسمى "الغدد الصماء" (مثل الغدة النخامية، والغدة الدرقية، والغدة الكظرية). بمجرد دخولها مجرى الدم، تنتقل الهرمونات إلى جميع أنحاء الجسم، لكنها تؤثر فقط على "خلايا مستهدفة" معينة تحتوي على مستقبلات خاصة لها، مما يجعل تأثيرها دقيقًا ومنظمًا.<br><br>
+
+<b>ثانياً: أنواع الهرمونات وتأثيراتها:</b><br><br>
+
+1. <b>هرمونات النمو والتحكم العام:</b><br>
+المصدر: الغدة النخامية (سيدة الغدد).<br>
+الهرمون: هرمون النمو (GH).<br>
+التأثير: مسؤول عن تحفيز نمو العظام والعضلات بشكل سليم خلال فترات الطفولة والمراهقة، وأي خلل فيه قد يؤدي إلى قصر القامة أو العملقة.<br><br>
+
+2. <b>هرمونات التمثيل الغذائي والطاقة:</b><br>
+المصدر: الغدة الدرقية.<br>
+الهرمون: هرمون الثيروكسين (T4).<br>
+التأثير: ينظم معدل الأيض (التمثيل الغذائي)، أي كيفية استخدام الجسم للطاقة، كما يؤثر على نشاط القلب ودرجة حرارة الجسم.<br><br>
+
+3. <b>هرمونات تنظيم السكر والتوتر:</b><br>
+المصدر: الغدة الكظرية (فوق الكلية).<br>
+الهرمون: الكورتيزول (هرمون التوتر).<br>
+التأثير: يُفرز عند التعرض للضغط أو المجهود، ويساعد الجسم على توفير طاقة سريعة، كما ينظم مستوى السكر ويقلل الالتهابات.<br><br>
+
+4. <b style="color:#e53935;">هرمونات التنظيم التناسلي:</b><br>
+المصدر: الخصيتان عند الذكور والمبيضان عند الإناث.<br>
+الهرمونات: التستوستيرون – الإستروجين – البروجستيرون.<br>
+التأثير: مسؤولة عن ظهور الصفات الجنسية الثانوية مثل تغير الصوت ونمو الشعر، وتنظيم الدورة الشهرية، وعمليات التكاثر.<br><br>
+
+<b>💡 أهمية الهرمونات:</b><br>
+تنظيم النمو – التحكم في الطاقة – الحفاظ على التوازن الداخلي – التأثير على المزاج والسلوك.<br>
+
+</div>
+
+<style>
+@keyframes zoomIn {
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+</style>
+`,
+                        quiz: {
+                            question: "تنتقل الهرمونات إلى الأعضاء المستهدفة عن طريق:",
+                            options: ["الأعصاب", "الدم", "القنوات الهضمية", "الليمف"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        title: "الغدد الصماء",
+                        content: `
+<div class="lesson-box">
+
+    <div class="img-box special">
+        <img src="images/ghodd.jpeg" class="lesson-img3">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>شرح الغدد الصماء:</b><br><br>
+
+    الغدد الصماء هي مجموعة من الغدد في جسم الإنسان تقوم بإفراز مواد كيميائية تُسمى الهرمونات، وتُفرَز هذه الهرمونات مباشرة في الدم لتصل إلى الأعضاء المختلفة وتؤثر عليها.<br><br>
+
+    تعمل الغدد الصماء على تنظيم العديد من وظائف الجسم مثل النمو، والحركة، والتكاثر، والحالة المزاجية، والحفاظ على التوازن الداخلي للجسم.<br><br>
+
+    <b>أهم ما يميز الغدد الصماء:</b><br>
+    - لا تحتوي على قنوات (لذلك تُسمى صماء)<br>
+    - تفرز الهرمونات مباشرة في الدم<br>
+    - تأثيرها بطيء نسبيًا لكنه طويل المدى<br><br>
+
+    <b>أمثلة على الغدد الصماء:</b><br>
+    1. <b>الغدة النخامية:</b> تُسمى "سيدة الغدد" لأنها تتحكم في باقي الغدد، وتقع في المخ.<br>
+    2. <b>الغدة الدرقية:</b> تتحكم في معدل الحرق (الأيض) في الجسم، وأي خلل فيها يؤثر على الوزن والنشاط.<br>
+    3. <b>الغدة الكظرية:</b> تفرز هرمونات تساعد الجسم على مواجهة التوتر والخطر مثل الأدرينالين.<br>
+    4. <b>البنكرياس:</b> ينظم مستوى السكر في الدم عن طريق هرمون الأنسولين.<br><br>
+
+    <b>أهمية الغدد الصماء:</b><br>
+    - تنظيم نمو الجسم<br>
+    - الحفاظ على توازن الجسم الداخلي<br>
+    - التحكم في الطاقة والنشاط<br>
+    - المساعدة في التكيف مع الظروف المختلفة<br><br>
+
+    <b>ملحوظة:</b><br>
+    أي خلل في إفراز الهرمونات ممكن يسبب مشاكل مثل:<br>
+    - زيادة أو نقص في الوزن<br>
+    - اضطرابات في النمو<br>
+    - مشاكل في الطاقة والنشاط
+
+    </div>
+
+</div>
+`,
+                        quiz: {
+                            question: "أي غدة تسمى 'سيدة الغدد'؟",
+                            options: ["الدرقية", "النخامية", "الكظرية", "البنكرياس"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        title: "اضطرابات الجهاز الهرموني",
+                     content: `
+<div class="lesson-box">
+
+    <div class="img-box special">
+        <img src="images/hrmon.jpeg" class="lesson-img3">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>اضطرابات الجهاز الهرموني:</b><br><br>
+
+    تحدث اضطرابات الجهاز الهرموني عندما تفرز الغدد الصماء كميات زائدة أو ناقصة من الهرمونات، مما يؤدي إلى خلل في وظائف الجسم المختلفة، وبالتالي يؤثر على صحة الإنسان ونشاطه.<br><br>
+
+    <b>أسباب الاضطرابات:</b><br>
+    - خلل في عمل الغدد الصماء<br>
+    - أمراض أو التهابات<br>
+    - عوامل وراثية<br>
+    - سوء التغذية أو نقص بعض العناصر<br>
+    - التوتر والضغوط النفسية<br><br>
+
+    <b>أمثلة على الاضطرابات:</b><br><br>
+
+    1. <b>اضطرابات الغدة الدرقية:</b><br>
+    - زيادة النشاط: تؤدي إلى فقدان الوزن وسرعة ضربات القلب<br>
+    - نقص النشاط: يؤدي إلى زيادة الوزن والخمول<br><br>
+
+    2. <b>مرض السكري:</b><br>
+    يحدث بسبب خلل في هرمون الأنسولين الذي ينظّم مستوى السكر في الدم، وقد يؤدي إلى ارتفاع السكر في الدم.<br><br>
+
+    3. <b>اضطرابات النمو:</b><br>
+    - قصر القامة: بسبب نقص هرمون النمو<br>
+    - العملقة: بسبب زيادة هرمون النمو<br><br>
+
+    4. <b>اضطرابات الغدة الكظرية:</b><br>
+    تؤثر على قدرة الجسم على التعامل مع التوتر، وقد تسبب ضعفًا عامًا أو ارتفاعًا في ضغط الدم.<br><br>
+
+    <b>أعراض عامة:</b><br>
+    - تغير في الوزن (زيادة أو نقصان)<br>
+    - تعب وإرهاق مستمر<br>
+    - اضطراب في النوم<br>
+    - تغيرات في المزاج<br>
+    - تساقط الشعر أو مشاكل في الجلد<br><br>
+
+    <b>كيف نحافظ على الجهاز الهرموني؟</b><br>
+    - تناول غذاء صحي متوازن 🥗<br>
+    - ممارسة الرياضة بانتظام 🏃‍♀️<br>
+    - النوم الكافي 😴<br>
+    - تقليل التوتر<br>
+    - متابعة الطبيب عند ظهور أعراض<br>
+
+    </div>
+
+</div>
+`,  
+                        quiz: {
+                            question: "يحدث مرض السكري نتيجة خلل في إفراز هرمون:",
+                            options: ["الثيروكسين", "الأنسولين", "الأدرينالين", "النمو"],
+                            answer: 1
+                        }
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "الفصل الثالث: التكاثر",
+                lessons: [
+                    {
+                        title: "التكاثر اللاجنسي",
+                      content: `
+<div class="lesson-box">
+
+    <div class="img-box special2">
+        <img src="images/tkasor.jpeg" class="img4">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>التكاثر اللاجنسي:</b><br><br>
+
+    التكاثر اللاجنسي هو نوع من التكاثر يتم فيه إنتاج كائن حي جديد من كائن واحد فقط دون الحاجة إلى اتحاد ذكر وأنثى.<br>
+    في هذا النوع، يكون الكائن الجديد مشابهًا تمامًا للكائن الأصلي في الشكل والصفات.<br><br>
+
+    <b>مميزات التكاثر اللاجنسي:</b><br>
+    - لا يحتاج إلى شريك<br>
+    - يتم بسرعة كبيرة<br>
+    - ينتج عدد كبير من الكائنات في وقت قصير<br>
+    - يحافظ على الصفات الوراثية للكائن الأصلي<br><br>
+
+    <b>أنواع التكاثر اللاجنسي:</b><br><br>
+
+    1. <b>الانقسام الثنائي:</b><br>
+    ينقسم الكائن إلى فردين متماثلين<br>
+    مثال: البكتيريا<br><br>
+
+    2. <b>التبرعم:</b><br>
+    ينمو جزء صغير (برعم) على جسم الكائن ثم ينفصل ليكوّن كائنًا جديدًا<br>
+    مثال: الهيدرا والخميرة<br><br>
+
+    3. <b>التجدد:</b><br>
+    قد ينمو كائن كامل من جزء من كائن آخر<br>
+    مثال: نجم البحر<br><br>
+
+    4. <b>التكاثر بالأبواغ:</b><br>
+    تنتج بعض الكائنات أبواغًا تنتشر وتنمو لتكوّن كائنات جديدة<br>
+    مثال: الفطريات<br><br>
+
+    <b>عيوب التكاثر اللاجنسي:</b><br>
+    - عدم وجود تنوع وراثي<br>
+    - الكائنات تكون متشابهة، مما يجعلها أكثر عرضة للأمراض<br>
+
+    </div>
+
+</div>
+`,
+                        quiz: {
+                            question: "من عيوب التكاثر اللاجنسي:",
+                            options: ["البطء الشديد", "الحاجة لشريك", "عدم وجود تنوع وراثي", "استهلاك طاقة كبيرة"],
+                            answer: 2
+                        }
+                    },
+                    {
+                        title: "التكاثر الجنسي",
+                      content: `
+<div class="lesson-box">
+
+    <div class="img-box special3">
+        <img src="images/gns.jpeg" class="img5">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>التكاثر الجنسي:</b><br><br>
+
+    يحدث بين ذكر وأنثى عبر اتحاد الأمشاج (حيوان منوي وبويضة)، ويوفر تنوعًا وراثيًا يساعد الكائنات على التكيف مع البيئة المتغيرة، وهو أساس التطور.<br><br>
+
+    <b>مفهوم التكاثر الجنسي:</b><br>
+    هو عملية حيوية تهدف إلى إنتاج أفراد جديدة من خلال اندماج مشيجين (خلايا جنسية) من فردين مختلفين، ويُعد هذا النوع هو الأكثر انتشارًا في الكائنات الراقية مثل الإنسان والحيوانات والنباتات الزهرية.<br><br>
+
+    <b>المكونات الأساسية للعملية:</b><br><br>
+
+    1. <b>الانقسام الميوزي (الاختزالي):</b><br>
+    عملية تحدث في الخلايا التناسلية لإنتاج الأمشاج، حيث يتم تقليل عدد الكروموسومات إلى النصف.<br><br>
+
+    2. <b>الإخصاب:</b><br>
+    هو اتحاد المشيج الذكري مع المشيج الأنثوي لتكوين الزيجوت (اللقيحة) التي تنمو لتصبح كائنًا جديدًا.<br><br>
+
+    <b>خصائص التكاثر الجنسي:</b><br>
+    - ينتج أفرادًا بصفات وراثية مختلفة (تنوع وراثي)<br>
+    - يحتاج إلى فردين (ذكر وأنثى)<br>
+    - يستغرق وقتًا أطول ويتطلب طاقة أكبر<br>
+    - ينتج عدد أقل من الأفراد مقارنة باللاجنسي<br><br>
+
+    <b>في الكائنات الحية:</b><br>
+    - في الإنسان والحيوان: يتم عن طريق أجهزة تناسلية متخصصة، وقد يكون الإخصاب داخليًا أو خارجيًا.<br>
+    - في النباتات: تتم العملية داخل الزهرة، حيث يحدث التلقيح ثم الإخصاب لتكوين البذور.<br><br>
+
+    <b>الأهمية الحيوية:</b><br>
+    يساعد التكاثر الجنسي على بقاء الكائنات الحية واستمرارها، حيث يمنحها القدرة على التكيف مع التغيرات البيئية ومقاومة الأمراض، مما يقلل من خطر الانقراض.<br>
+
+    </div>
+
+</div>
+`,
+                        quiz: {
+                            question: "ما هي أهم ميزة للتكاثر الجنسي؟",
+                            options: ["السرعة", "إنتاج أعداد ضخمة", "التنوع الوراثي", "عدم الحاجة لشريك"],
+                            answer: 2
+                        }
+                    },
+                    {
+                        title: "الإخصاب والنمو",
+                       content: `
+<div class="lesson-box">
+
+    <div class="img-box special5">
+        <img src="images/nmo.png" class="img7">
+        <br><br>
+        <img src="images/nmo2.jpeg" class="img7 small">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>الإخصاب والنمو:</b><br><br>
+
+    الإخصاب هو اتحاد الحيوان المنوي بالبويضة لتكوين الزيجوت (اللقيحة)، وهي أول خلية يبدأ منها تكوين كائن حي جديد.<br><br>
+
+    تُعتبر عمليتا الإخصاب والنمو من أكثر العمليات الحيوية دقة وإعجازاً، حيث تبدأ بخلية واحدة وتنتهي بكائن حي متكامل ومعقد.<br><br>
+
+    <b>أولاً: عملية الإخصاب:</b><br>
+    - الاختراق: ينجح حيوان منوي واحد فقط في اختراق البويضة.<br>
+    - الاندماج: تندمج نواة الحيوان المنوي مع نواة البويضة لتكوين الزيجوت.<br>
+    - تحديد الصفات: تحتوي اللاقحة على المادة الوراثية من الأب والأم.<br><br>
+
+    <b>ثانياً: مراحل النمو الجنيني:</b><br><br>
+
+    1. <b>مرحلة الانقسام:</b><br>
+    تنقسم الخلية إلى خليتين ثم أربع ثم ثمان، حتى تتكون كتلة خلوية.<br><br>
+
+    2. <b>مرحلة التمايز:</b><br>
+    تبدأ الخلايا في التخصص لتكوين أجهزة الجسم المختلفة.<br><br>
+
+    3. <b>تكوين الأعضاء:</b><br>
+    تبدأ الأعضاء في الظهور والعمل مثل القلب والدماغ والعظام.<br><br>
+
+    <b>تفاصيل مهمة:</b><br>
+    - يبدأ القلب في النبض مبكرًا جدًا.<br>
+    - يتكون الجهاز العصبي للتحكم في الجسم.<br>
+    - تتشكل العظام لإعطاء الجسم الدعامة.<br><br>
+
+    <b>العوامل المؤثرة في النمو:</b><br>
+    - الغذاء المتوازن (كالسيوم، حديد)<br>
+    - الأكسجين لإنتاج الطاقة<br>
+    - الحماية بواسطة السائل الأمنيوسي<br>
+
+    </div>
+
+</div>
+`,
+                        quiz: {
+                            question: "تسمى الخلية الناتجة عن اتحاد المشيج الذكري والأنثوي بـ:",
+                            options: ["الجنين", "الزيجوت", "البويضة", "النطفة"],
+                            answer: 1
+                        }
+                    }
+                ]
+            },
+            {
+                id: 4,
+                title: "الفصل الرابع: المناعة",
+                lessons: [
+                    {
+                        title: "جهاز المناعة",
+                      content: `
+<div class="lesson-box">
+
+    <div class="img-box special4">
+        <img src="images/mnaa.jpeg" class="img6">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>المناعة:</b><br><br>
+
+    نظام يحمي الجسم من الميكروبات، ويتكون من عدة خطوط دفاع تعمل معًا لحماية الجسم من الأمراض.<br><br>
+
+    <b>خطوط الدفاع:</b><br>
+    1. <b>الأول:</b> حواجز طبيعية (الجلد، الدموع، اللعاب، حمض المعدة).<br>
+    2. <b>الثاني:</b> دفاع داخلي (خلايا الدم البيضاء، الالتهاب، الحمى).<br>
+    3. <b>الثالث:</b> مناعة متخصصة (أجسام مضادة، خلايا ليمفاوية) وتكوين ذاكرة مناعية قوية.<br><br>
+
+    تُعد المناعة هي خط الدفاع الأول والأهم في جسم الكائن الحي، وهي منظومة معقدة من الخلايا والأنسجة والأعضاء التي تعمل معاً لحماية الجسم من مسببات الأمراض مثل البكتيريا والفيروسات والفطريات، بالإضافة إلى التخلص من الخلايا التالفة أو السرطانية.<br><br>
+
+    <b>أنواع المناعة في جسم الإنسان:</b><br><br>
+
+    1. <b>المناعة الطبيعية (غير المتخصصة):</b><br>
+    يولد بها الإنسان، وهي سريعة الاستجابة لكنها لا تستهدف نوعًا معينًا من الميكروبات.<br>
+    - خط الدفاع الأول: الجلد، الدموع، حموضة المعدة، المخاط.<br>
+    - خط الدفاع الثاني: الالتهابات والخلايا البلعمية التي تهاجم الميكروبات.<br><br>
+
+    2. <b>المناعة المكتسبة (المتخصصة):</b><br>
+    تنشأ بعد التعرض للميكروبات أو التطعيمات، وتمتاز بوجود ذاكرة مناعية.<br>
+    - الخلايا الليمفاوية B: تنتج الأجسام المضادة.<br>
+    - الخلايا الليمفاوية T: تهاجم الخلايا المصابة مباشرة.<br><br>
+
+    <b>أهمية المناعة:</b><br>
+    - حماية الجسم من الأمراض<br>
+    - مقاومة العدوى<br>
+    - التخلص من الخلايا التالفة<br>
+    - الحفاظ على صحة الجسم<br>
+
+    </div>
+
+</div>
+`,
+                        quiz: {
+                            question: "يعتبر الجلد من خط الدفاع:",
+                            options: ["الأول", "الثاني", "الثالث", "الرابع"],
+                            answer: 0
+                        }
+                    },
+                    {
+                        title: "أنواع المناعة",
+                     content: `
+<div class="lesson-box">
+
+    <div class="img-box special6">
+        <img src="images/ano.png" class="img8">
+          <img src="images/anoa2.jpeg" class="img8">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>أنواع المناعة:</b><br><br>
+
+    1. <b>مناعة طبيعية:</b> يولد بها الإنسان، سريعة وغير متخصصة.<br>
+    2. <b>مناعة مكتسبة:</b> يكتسبها خلال حياته، وقد تكون نشطة أو سلبية.<br><br>
+
+    يمكن تقسيم المناعة لدى الإنسان إلى نوعين رئيسيين يتكاملان معاً لحماية الجسم:<br><br>
+
+    <b>1. المناعة الطبيعية (الفطرية):</b><br>
+    هي المناعة التي يولد بها الإنسان، وتتميز بأنها سريعة الاستجابة لكنها غير متخصصة.<br><br>
+
+    <b>خط الدفاع الأول:</b><br>
+    - الجلد: يمنع دخول الميكروبات.<br>
+    - الأغشية المخاطية: تحجز الأجسام الغريبة.<br>
+    - الإفرازات: مثل حمض المعدة والدموع واللعاب.<br><br>
+
+    <b>خط الدفاع الثاني:</b><br>
+    - الالتهاب: يساعد على جذب خلايا المناعة.<br>
+    - الخلايا البلعمية: تهاجم الميكروبات وتدمرها.<br><br>
+
+    <b>2. المناعة المكتسبة (التكيفية):</b><br>
+    تتكون نتيجة التعرض للميكروبات أو أخذ اللقاحات، وتمتاز بوجود ذاكرة مناعية.<br><br>
+
+    <b>المناعة النشطة:</b><br>
+    ينتج الجسم الأجسام المضادة بنفسه بعد المرض أو التطعيم، وتستمر لفترة طويلة.<br><br>
+
+    <b>المناعة السلبية:</b><br>
+    يحصل الجسم على أجسام مضادة جاهزة مثل انتقالها من الأم، وهي سريعة لكنها مؤقتة.<br><br>
+
+    <b>💡 خلاصة:</b><br>
+    يعمل النوعان معًا لحماية الجسم، حيث توفر المناعة الطبيعية الحماية السريعة، بينما توفر المكتسبة حماية دقيقة وطويلة المدى.
+
+    </div>
+
+</div>
+`,
+                        quiz: {
+                            question: "المناعة التي يكتسبها الجسم بعد التعرض للقاح تسمى:",
+                            options: ["طبيعية", "مكتسبة نشطة", "مكتسبة سلبية", "فطرية"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        title: "التطعيمات (اللقاحات)",
+                     content: `
+<div class="lesson-box">
+
+    <div class="img-box special7">
+        <img src="images/تطعيم.png" class="img9">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>التطعيمات (اللقاحات):</b><br><br>
+
+    إدخال ميكروب ضعيف أو ميت للجسم لتدريب جهاز المناعة على التعرف عليه وتكوين ذاكرة مناعية وأجسام مضادة، للوقاية من الإصابة الحقيقية مستقبلاً.<br><br>
+
+    تُعد التطعيمات من أكثر الوسائل أماناً وفعالية لحماية الجسم من الأمراض، حيث تعطي الجسم "نسخة تجريبية" غير ضارة من الميكروب ليبني ضدها دفاع قوي.<br><br>
+
+    <b>كيف يعمل التطعيم؟</b><br><br>
+
+    عند دخول اللقاح إلى الجسم، يتعامل معه الجهاز المناعي كأنه عدو حقيقي، فيقوم بـ:<br><br>
+
+    - <b>إنتاج أجسام مضادة:</b> بروتينات متخصصة للقضاء على الميكروب.<br><br>
+
+    - <b>تكوين خلايا ذاكرة:</b> تبقى في الجسم لفترة طويلة، وإذا دخل الميكروب الحقيقي لاحقًا يتم القضاء عليه بسرعة.<br><br>
+
+    <b>أهمية التطعيمات:</b><br>
+    - الوقاية من الأمراض الخطيرة<br>
+    - تقليل انتشار العدوى<br>
+    - حماية المجتمع (المناعة الجماعية)<br>
+    - تقوية جهاز المناعة<br>
+
+    </div>
+
+</div>
+`,
+                        quiz: {
+                            question: "ما هو الهدف الأساسي من التطعيم؟",
+                            options: ["علاج المرض الحالي", "تكوين ذاكرة مناعية", "زيادة الوزن", "تقوية العضلات"],
+                            answer: 1
+                        }
+                    }
+                ]
+            },
+            {
+                id: 5,
+                title: "الفصل الخامس: DNA",
+                lessons: [
+                    {
+                        title: "تركيب DNA",
+                    content: `
+<div class="lesson-box">
+
+    <div class="img-box special8">
+        <img src="images/dna.jpeg" class="img10">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>DNA (الحمض النووي):</b><br><br>
+
+    DNA هو لولب مزدوج يتكون من نيوكليوتيدات (سكر، فوسفات، قاعدة نيتروجينية)، وهو المسؤول عن تخزين المعلومات الوراثية ونقل الصفات والتحكم في تكوين البروتين داخل الخلية.<br><br>
+
+    يُشبه DNA "كتيب التعليمات" أو "المخطط الهندسي" لكل كائن حي، حيث يحدد شكل الجسم ووظائفه.<br><br>
+
+    <b>1. الشكل الهيكلي:</b><br>
+    يتخذ DNA شكل لولب مزدوج (سلم ملتوي)، يتكون من شريطين متقابلين.<br><br>
+
+    <b>2. الوحدات البنائية (النيوكليوتيدات):</b><br>
+    كل نيوكليوتيدة تتكون من:<br>
+    - مجموعة فوسفات<br>
+    - سكر خماسي<br>
+    - قاعدة نيتروجينية<br><br>
+
+    <b>3. القواعد النيتروجينية:</b><br>
+    - الأدنين (A) ↔ الثايمين (T)<br>
+    - السيتوزين (C) ↔ الجوانين (G)<br><br>
+
+    هذه القواعد تمثل "لغة الوراثة" التي تحمل المعلومات داخل DNA.<br><br>
+
+    <b>كيف يحدد DNA الصفات؟</b><br>
+    ترتيب القواعد (A, T, C, G) هو الذي يحدد صفات الإنسان مثل لون العين والشعر، ويعطي أوامر للخلايا لإنتاج البروتينات.<br><br>
+
+    <b>علاقته بالتكاثر والنمو:</b><br>
+    - عند الإخصاب يندمج DNA الأب مع DNA الأم<br>
+    - أثناء الانقسام ينسخ نفسه ليعطي كل خلية نفس المعلومات<br><br>
+
+    <b>💡 معلومة مهمة:</b><br>
+    اختلاف بسيط في ترتيب القواعد يمكن أن يؤدي إلى اختلاف كبير في الصفات بين الأفراد.
+
+    </div>
+
+</div>
+` ,
+                        quiz: {
+                            question: "يتكون DNA من شريطين في شكل:",
+                            options: ["دائري", "لولب مزدوج", "مربع", "خطي مفرد"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        title: "الجينات والكروموسومات",
+                      content: `
+<div class="lesson-box">
+
+    <div class="img-box special9">
+        <img src="images/جينات.jpeg" class="img11">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>الجينات والكروموسومات:</b><br><br>
+
+    الجين هو جزء من DNA يحمل صفة معينة (مثل لون العين أو الطول)، أما الكروموسوم فهو تركيب يحتوي على عدد كبير من الجينات، ويكون عدد الكروموسومات ثابت في كل نوع من الكائنات.<br><br>
+
+    <b>الكروموسومات:</b><br>
+    هي هياكل خيطية الشكل توجد داخل نواة الخلية، ويمكن تشبيهها بمجلدات كبيرة تحتوي على معلومات وراثية كثيرة.<br><br>
+
+    <b>التركيب:</b><br>
+    تتكون من DNA ملتف حول بروتينات تُسمى الهيستونات.<br><br>
+
+    <b>العدد:</b><br>
+    في الإنسان يوجد 46 كروموسومًا (23 زوجًا)، نصفها من الأب ونصفها من الأم.<br><br>
+
+    <b>الجينات:</b><br>
+    الجين هو وحدة المعلومات الوراثية، ويمكن اعتباره جزءًا صغيرًا من DNA.<br><br>
+
+    <b>وظيفته:</b><br>
+    يحتوي على تعليمات لصنع بروتينات مسؤولة عن صفات الجسم مثل لون العين والطول وفصيلة الدم.<br><br>
+
+    <b>موقعه:</b><br>
+    لكل جين مكان ثابت على الكروموسوم.<br><br>
+
+    <b>العلاقة بينهما:</b><br>
+    - الخلية تحتوي على النواة<br>
+    - النواة تحتوي على الكروموسومات<br>
+    - الكروموسوم يتكون من DNA<br>
+    - DNA يحتوي على الجينات<br><br>
+
+    <b>💡 خلاصة:</b><br>
+    الجين هو جزء صغير يحمل صفة، والكروموسوم هو الحامل الكبير الذي يجمع هذه الجينات معًا.
+
+    </div>
+
+</div>
+` ,
+                        quiz: {
+                            question: "الجزء المسؤول عن حمل صفة وراثية معينة يسمى:",
+                            options: ["الخلية", "الجين", "البروتين", "السكر"],
+                            answer: 1
+                        }
+                    }
+                ]
+            },
+            {
+                id: 6,
+                title: "الفصل السادس: الأحماض النووية وتخليق البروتين",
+                lessons: [
+                    {
+                        title: "أنواع RNA",
+                       content: `
+<div class="lesson-box">
+
+    <div class="img-box special10">
+        <img src="images/rna.jpeg" class="img12">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>أنواع RNA:</b><br><br>
+
+    1. <b>mRNA:</b> ينقل المعلومات من DNA إلى موقع تصنيع البروتين.<br>
+    2. <b>tRNA:</b> ينقل الأحماض الأمينية إلى الريبوسوم.<br>
+    3. <b>rRNA:</b> يدخل في تكوين الريبوسومات (مصانع البروتين).<br><br>
+
+    <b>شرح الأنواع بالتفصيل:</b><br><br>
+
+    <b>1. RNA الرسول (mRNA):</b><br>
+    يعمل كناقل للشفرة الوراثية، حيث ينسخ المعلومات من DNA داخل النواة وينقلها إلى الريبوسومات في السيتوبلازم.<br>
+    - الوظيفة: تحديد ترتيب الأحماض الأمينية في البروتين.<br>
+    - الشكل: خيط مفرد مستقيم.<br><br>
+
+    <b>2. RNA الناقل (tRNA):</b><br>
+    يعمل كمترجم، حيث يقرأ الشفرة الموجودة على mRNA ويجلب الحمض الأميني المناسب.<br>
+    - الوظيفة: نقل الأحماض الأمينية للريبوسوم.<br>
+    - الشكل: يشبه ورقة البرسيم.<br><br>
+
+    <b>3. RNA الريبوسومي (rRNA):</b><br>
+    يدخل في تكوين الريبوسومات المسؤولة عن بناء البروتين.<br>
+    - الوظيفة: مكان تجميع وربط الأحماض الأمينية.<br>
+    - الأهمية: هو الأكثر وجودًا في الخلية.<br><br>
+
+    <b>💡 خلاصة:</b><br>
+    تعمل أنواع RNA معًا لتحويل المعلومات الوراثية إلى بروتينات داخل الخلية.
+
+    </div>
+
+</div>
+`,
+                        quiz: {
+                            question: "أي نوع من RNA ينقل الأحماض الأمينية؟",
+                            options: ["mRNA", "tRNA", "rRNA", "DNA"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        title: "تخليق البروتين",
+                     content: `
+<div class="lesson-box">
+
+    <div class="img-box special11">
+        <img src="images/بروتين.jpeg" class="img13">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>تخليق البروتين:</b><br><br>
+
+    هي عملية تحويل المعلومات الوراثية الموجودة في DNA إلى بروتينات مسؤولة عن بناء الخلية ووظائفها.<br><br>
+
+    تشمل مرحلتين أساسيتين:<br>
+    1. <b>النسخ:</b> يتم في النواة من DNA إلى RNA.<br>
+    2. <b>الترجمة:</b> يتم فيها تكوين البروتين في الريبوسومات بالسيتوبلازم.<br><br>
+
+    <b>1. مرحلة النسخ (Transcription):</b><br>
+    تحدث داخل النواة، حيث يتم نسخ المعلومات من DNA إلى mRNA.<br>
+    - يفك إنزيم RNA التفاف DNA.<br>
+    - يتم تكوين شريط mRNA يحمل الشفرة الوراثية.<br>
+    - يخرج mRNA من النواة إلى السيتوبلازم.<br><br>
+
+    <b>2. مرحلة الترجمة (Translation):</b><br>
+    تحدث عند الريبوسومات في السيتوبلازم.<br>
+    - يرتبط mRNA بالريبوسوم.<br>
+    - يأتي tRNA حاملاً الأحماض الأمينية.<br>
+    - يتم ربط الأحماض الأمينية لتكوين البروتين.<br>
+    - تتوقف العملية عند كودون الوقف.<br><br>
+
+    <b>ملخص المكونات:</b><br>
+    - DNA: يحمل المعلومات الأصلية<br>
+    - mRNA: ينقل التعليمات<br>
+    - الريبوسوم: مكان بناء البروتين<br>
+    - tRNA: ينقل الأحماض الأمينية<br><br>
+
+    <b>💡 خلاصة:</b><br>
+    تتحول الشفرة الوراثية إلى بروتينات من خلال مرحلتين (نسخ → ترجمة) وهي أساس عمل الخلايا.
+
+    </div>
+
+</div>
+`,
+                        quiz: {
+                            question: "تتم عملية الترجمة لتكوين البروتين في:",
+                            options: ["النواة", "الريبوسومات", "الميتوكوندريا", "جهاز جولجي"],
+                            answer: 1
+                        }
+                    }
+                ]
+            },
+            {
+                id: 7,
+                title: "الفصل السابع: الأحياء وعلوم الأرض",
+                lessons: [
+                    {
+                        title: "النظام البيئي",
+                     content: `
+<div class="lesson-box">
+
+    <div class="img-box special12">
+        <img src="images/النظام.jpeg" class="img14">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>النظام البيئي:</b><br><br>
+
+    هو تفاعل بين مكونات حية (نبات، حيوان، إنسان) وغير حية (ماء، هواء، تربة، ضوء)، ويعد توازنه ضروريًا لاستمرار الحياة على كوكب الأرض.<br><br>
+
+    <b>ما هو النظام البيئي؟</b><br>
+    هو أي مكان طبيعي يحتوي على كائنات حية وعوامل غير حية تتفاعل معًا، وقد يكون صغيرًا مثل قطرة ماء أو كبيرًا مثل غابة أو كوكب كامل.<br><br>
+
+    <b>المكونات الأساسية:</b><br><br>
+
+    <b>1. المكونات الحية:</b><br>
+    - المنتجات: مثل النباتات التي تصنع غذاءها.<br>
+    - المستهلكات: مثل الحيوانات والإنسان.<br>
+    - المحللات: مثل الفطريات والبكتيريا.<br><br>
+
+    <b>2. المكونات غير الحية:</b><br>
+    - ضوء الشمس: مصدر الطاقة<br>
+    - الماء والهواء: ضروريان للحياة<br>
+    - التربة والمعادن: تغذي النباتات<br><br>
+
+    <b>تدفق الطاقة:</b><br>
+    تنتقل الطاقة عبر السلاسل الغذائية (نبات → حيوان عاشب → حيوان مفترس).<br>
+    وتترابط السلاسل لتكوّن الشبكة الغذائية.<br><br>
+
+    <b>أنواع الأنظمة البيئية:</b><br>
+    - برية: مثل الغابات والصحاري<br>
+    - مائية: مثل البحار والأنهار<br><br>
+
+    <b>التوازن البيئي:</b><br>
+    يحدث عندما تستقر أعداد الكائنات الحية والموارد، وأي خلل مثل التلوث أو الصيد الجائر يؤدي إلى اضطراب النظام.<br>
+
+    </div>
+
+</div>
+` ,
+                        quiz: {
+                            question: "من المكونات غير الحية في النظام البيئي:",
+                            options: ["البكتيريا", "التربة", "الأشجار", "الفطريات"],
+                            answer: 1
+                        }
+                    },
+                    {
+                        title: "السلاسل الغذائية",
+                   content: `
+<div class="lesson-box">
+
+    <div class="img-box special13">
+        <img src="images/السلاسل.jpeg" class="img15">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>السلاسل الغذائية:</b><br><br>
+
+    توضح انتقال الطاقة من المنتجات (النباتات) إلى المستهلكات ثم إلى المحللات، وتقل الطاقة كلما انتقلنا لمستوى أعلى.<br><br>
+
+    تُعد السلاسل الغذائية مخططًا يوضح كيف تنتقل الطاقة والغذاء بين الكائنات الحية داخل النظام البيئي، وتبدأ دائمًا بالشمس وتنتهي بالمحللات.<br><br>
+
+    <b>مكونات السلسلة الغذائية:</b><br><br>
+
+    <b>المنتجات:</b><br>
+    كائنات تصنع غذاءها بنفسها مثل النباتات والطحالب، وهي أساس السلسلة الغذائية.<br><br>
+
+    <b>المستهلكات:</b><br>
+    - مستهلك أول: يتغذى على النباتات (مثل الأرنب).<br>
+    - مستهلك ثانٍ: يتغذى على آكلات الأعشاب (مثل الضفدع).<br>
+    - مستهلك ثالث: مفترسات كبيرة (مثل الصقر).<br><br>
+
+    <b>المحللات:</b><br>
+    مثل الفطريات والبكتيريا، تحلل الكائنات الميتة وتعيد العناصر للتربة.<br><br>
+
+    <b>أمثلة:</b><br>
+    عشب → جراد → عصفور → ثعبان<br>
+    طحالب → سمكة صغيرة → سمكة كبيرة → قرش<br><br>
+
+    <b>السلسلة vs الشبكة الغذائية:</b><br>
+    السلسلة: مسار واحد للطاقة.<br>
+    الشبكة: مجموعة سلاسل مترابطة.<br><br>
+
+    <b>💡 ملحوظة:</b><br>
+    تقل الطاقة كلما صعدنا في السلسلة، لذلك عدد الكائنات يقل في القمة.
+
+    </div>
+
+</div>
+`   ,
+                        quiz: {
+                            question: "تبدأ السلسلة الغذائية دائماً بـ:",
+                            options: ["مستهلكات", "محللات", "منتجات (نباتات)", "حيوانات مفترسة"],
+                            answer: 2
+                        }
+                    },
+                    {
+                        title: "التوازن البيئي",
+                      content: `
+<div class="lesson-box">
+
+    <div class="img-box special14">
+        <img src="images/توازن.jpeg" class="img16">
+    </div>
+
+    <div class="lesson-text">
+
+    <b>التوازن البيئي:</b><br><br>
+
+    هو حالة من الاستقرار في العلاقات داخل البيئة، ويحدث اختلاله بسبب تدخل الإنسان مثل التلوث والصيد الجائر وإزالة الغابات والتغيرات المناخية.<br><br>
+
+    <b>ما هو التوازن البيئي؟</b><br>
+    هو انسجام بين الكائنات الحية والعوامل غير الحية يضمن استمرار الحياة دون استنزاف الموارد.<br><br>
+
+    <b>مكونات التوازن البيئي:</b><br>
+    - السلاسل والشبكات الغذائية<br>
+    - الدورات الطبيعية (الماء – الكربون – النيتروجين)<br><br>
+
+    <b>أسباب اختلال التوازن:</b><br>
+    - عوامل طبيعية: مثل الزلازل والبراكين والجفاف<br>
+    - تدخل الإنسان:<br>
+    • التلوث<br>
+    • الصيد الجائر<br>
+    • إزالة الغابات<br>
+    • الزحف العمراني<br><br>
+
+    <b>أهمية التوازن البيئي:</b><br>
+    - الحفاظ على الموارد الطبيعية<br>
+    - حماية الكائنات الحية<br>
+    - تقليل التغير المناخي<br><br>
+
+    <b>كيف نحافظ عليه؟</b><br>
+    - زراعة الأشجار 🌳<br>
+    - إعادة التدوير ♻️<br>
+    - حماية الحيوانات 🐾<br>
+    - استخدام الطاقة النظيفة ☀️<br><br>
+
+    <b>💡 معلومة:</b><br>
+    اختفاء النحل قد يؤدي إلى نقص كبير في الغذاء لأنه مسؤول عن تلقيح معظم النباتات!
+
+    </div>
+
+</div>
+` ,
+                        quiz: {
+                            question: "من أسباب اختلال التوازن البيئي:",
+                            options: ["التشجير", "التلوث", "إعادة التدوير", "حماية المحميات"],
+                            answer: 1
+                        }
+                    }
+                ]
+            }
+        ];
+
+        // تهيئة الصفحة
+        document.addEventListener('DOMContentLoaded', () => {
+            const unitsGrid = document.getElementById('unitsGrid');
+            
+            biologyData.forEach(unit => {
+                const unitCard = document.createElement('div');
+                unitCard.className = 'unit-card';
+                unitCard.innerHTML = `
+                    <h2>${unit.title}</h2>
+                    <ul class="lessons-list">
+                        ${unit.lessons.map((lesson, index) => `
+                            <li class="lesson-item" onclick="openLesson(${unit.id}, ${index})">${lesson.title}</li>
+                        `).join('')}
+                    </ul>
+                `;
+                unitsGrid.appendChild(unitCard);
+            });
+        });
+
+        // وظائف التنقل
+        function showTest(type) {
+            document.getElementById('mainView').style.display = 'none';
+            if(type === 'pre') {
+                document.getElementById('pre-biology.html').style.display = 'block';
+            } else {
+                document.getElementById('post-biology.html').style.display = 'block';
+            }
+            window.scrollTo(0,0);
+        }
+
+        function showMain() {
+            document.getElementById('preTestView').style.display = 'none';
+            document.getElementById('postTestView').style.display = 'none';
+            document.getElementById('mainView').style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        // وظائف المودال (الدروس)
+        function openLesson(unitId, lessonIndex) {
+            const unit = biologyData.find(u => u.id === unitId);
+            const lesson = unit.lessons[lessonIndex];
+            const modal = document.getElementById('lessonModal');
+            const modalBody = document.getElementById('modalBody');
+
+            modalBody.innerHTML = `
+                <h2 style="color: var(--primary-color); margin-bottom: 1.5rem; font-size: 1.8rem;">${lesson.title}</h2>
+                <div style="font-size: 1.15rem; margin-bottom: 2.5rem; color: #333;">${lesson.content}</div>
+                
+                <div class="quiz-section">
+                    <h3>نشاط تفاعلي سريع</h3>
+                    <p class="question">${lesson.quiz.question}</p>
+                    <div class="options">
+                        ${lesson.quiz.options.map((opt, i) => `
+                            <button class="option-btn" onclick="checkLessonAnswer(this, ${i === lesson.quiz.answer})">${opt}</button>
+                        `).join('')}
+                    </div>
+                    <p id="lessonFeedback" style="margin-top: 1.5rem; font-weight: bold; font-size: 1.1rem; text-align: center;"></p>
+                </div>
+            `;
+            modal.style.display = "block";
+            document.body.style.overflow = "hidden"; // منع التمرير خلف المودال
+        }
+
+        function closeModal() {
+            document.getElementById('lessonModal').style.display = "none";
+            document.body.style.overflow = "auto";
+        }
+
+        function checkLessonAnswer(btn, isCorrect) {
+            const feedback = document.getElementById('lessonFeedback');
+            const buttons = btn.parentElement.querySelectorAll('.option-btn');
+            
+            buttons.forEach(b => {
+                b.disabled = true;
+                b.style.cursor = "default";
+            });
+            
+            if (isCorrect) {
+                btn.classList.add('correct');
+                feedback.innerText = "✅ إجابة صحيحة! أحسنت يا بطل.";
+                feedback.style.color = "#2e7d32";
+            } else {
+                btn.classList.add('wrong');
+                feedback.innerText = "❌ إجابة خاطئة. راجع محتوى الدرس وحاول مرة أخرى.";
+                feedback.style.color = "#d32f2f";
+            }
+        }
+
+        // حساب نتائج الاختبارات
+        function calculateScore(type) {
+            const formId = type === 'pre' ? 'preQuizForm' : 'postQuizForm';
+            const resultBoxId = type === 'pre' ? 'preResultBox' : 'postResultBox';
+            const form = document.getElementById(formId);
+            const resultBox = document.getElementById(resultBoxId);
+            
+            let score = 0;
+            const total = type === 'pre' ? 3 : 3;
+
+            const formData = new FormData(form);
+            for (let value of formData.values()) {
+                score += parseInt(value);
+            }
+
+            resultBox.style.display = "block";
+            resultBox.innerHTML = `نتيجتك هي: ${score} من ${total}<br>`;
+            
+            if (score === total) {
+                resultBox.innerHTML += "🌟 ممتاز! أداء رائع جداً.";
+                resultBox.style.backgroundColor = "#c8e6c9";
+                resultBox.style.color = "#1b5e20";
+            } else if (score >= 1) {
+                resultBox.innerHTML += "👍 جيد، استمر في المذاكرة لتحقيق الأفضل.";
+                resultBox.style.backgroundColor = "#fff9c4";
+                resultBox.style.color = "#827717";
+            } else {
+                resultBox.innerHTML += "📚 لا بأس، ابدأ بدراسة الدروس بتركيز وستتحسن.";
+                resultBox.style.backgroundColor = "#ffcdd2";
+                resultBox.style.color = "#b71c1c";
+            }
+            
+            window.scrollTo(0, document.body.scrollHeight);
+        }
+
+        // إغلاق المودال عند الضغط خارجه
+        window.onclick = function(event) {
+            const modal = document.getElementById('lessonModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>

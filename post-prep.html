@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الاختبار البعدي - أولى إعدادي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            margin-top: 20px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: 900;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+
+        .quiz-container {
+            display: none;
+        }
+
+        .quiz-container.active {
+            display: block;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            animation: slideIn 0.5s ease-out;
+            border-left: 5px solid #667eea;
+            position: relative;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-number {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            font-weight: bold;
+            margin-left: 10px;
+            font-size: 1.1rem;
+        }
+
+        .question-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+            position: relative;
+        }
+
+        .option:hover {
+            background: #e8f4f8;
+            border-color: #667eea;
+            transform: translateX(-5px);
+        }
+
+        .option input[type="radio"] {
+            margin-left: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .option label {
+            flex: 1;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        /* Correct/Wrong Styles */
+        .option.correct-answer {
+            background-color: #d4edda !important;
+            border-color: #28a745 !important;
+            color: #155724 !important;
+        }
+
+        .option.wrong-answer {
+            background-color: #f8d7da !important;
+            border-color: #dc3545 !important;
+            color: #721c24 !important;
+        }
+
+        .feedback-icon {
+            margin-right: auto;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .button-container {
+            text-align: center;
+            margin-top: 40px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .back-btn {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+
+        .back-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .results-container {
+            display: none;
+            text-align: center;
+            background: white;
+            border-radius: 15px;
+            padding: 50px 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            animation: slideIn 0.5s ease-out;
+            margin-bottom: 40px;
+        }
+
+        .results-container.active {
+            display: block;
+        }
+
+        .score-display {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .score-text {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 30px;
+            font-weight: 700;
+        }
+
+        .score-details {
+            font-size: 1.3rem;
+            color: #666;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .emoji {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn-action {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-action:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .question-text {
+                font-size: 1.1rem;
+            }
+
+            .option {
+                font-size: 1rem;
+            }
+
+            .score-display {
+                font-size: 3rem;
+            }
+
+            .score-text {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📝 الاختبار البعدي</h1>
+            <p>أولى إعدادي - العلوم</p>
+        </header>
+
+        <div class="results-container" id="resultsContainer">
+            <div class="emoji" id="emoji"></div>
+            <div class="score-display" id="scoreDisplay"></div>
+            <div class="score-text">نتيجتك النهائية</div>
+            <div class="score-details" id="scoreDetails"></div>
+            <div class="action-buttons">
+                <button class="btn-action" onclick="location.reload()">🔄 إعادة الاختبار</button>
+                <button class="btn-action" onclick="goBack()">📚 العودة للدروس</button>
+            </div>
+        </div>
+
+        <div class="quiz-container active" id="quizContainer">
+            <form id="quizForm">
+                <!-- Question 1 -->
+                <div class="question-card" id="card-q1">
+                    <span class="question-number">1</span>
+                    <div class="question-text">ما هي الطاقة؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q1-0">
+                            <input type="radio" name="q1" value="correct">
+                            <span>القدرة على إحداث تغيير</span>
+                        </label>
+                        <label class="option" id="opt-q1-1">
+                            <input type="radio" name="q1" value="wrong">
+                            <span>مادة</span>
+                        </label>
+                        <label class="option" id="opt-q1-2">
+                            <input type="radio" name="q1" value="wrong">
+                            <span>جسم</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="question-card" id="card-q2">
+                    <span class="question-number">2</span>
+                    <div class="question-text">هل الطاقة تُرى؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q2-0">
+                            <input type="radio" name="q2" value="correct">
+                            <span>لا ولكن نرى تأثيرها</span>
+                        </label>
+                        <label class="option" id="opt-q2-1">
+                            <input type="radio" name="q2" value="wrong">
+                            <span>نعم</span>
+                        </label>
+                        <label class="option" id="opt-q2-2">
+                            <input type="radio" name="q2" value="wrong">
+                            <span>أحيانًا</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="question-card" id="card-q3">
+                    <span class="question-number">3</span>
+                    <div class="question-text">من أنواع الطاقة؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q3-0">
+                            <input type="radio" name="q3" value="correct">
+                            <span>كهربائية</span>
+                        </label>
+                        <label class="option" id="opt-q3-1">
+                            <input type="radio" name="q3" value="wrong">
+                            <span>خشب</span>
+                        </label>
+                        <label class="option" id="opt-q3-2">
+                            <input type="radio" name="q3" value="wrong">
+                            <span>حجر</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 4 -->
+                <div class="question-card" id="card-q4">
+                    <span class="question-number">4</span>
+                    <div class="question-text">الطاقة الحرارية تنتج عن؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q4-0">
+                            <input type="radio" name="q4" value="correct">
+                            <span>حركة الجزيئات</span>
+                        </label>
+                        <label class="option" id="opt-q4-1">
+                            <input type="radio" name="q4" value="wrong">
+                            <span>الضوء</span>
+                        </label>
+                        <label class="option" id="opt-q4-2">
+                            <input type="radio" name="q4" value="wrong">
+                            <span>الماء</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 5 -->
+                <div class="question-card" id="card-q5">
+                    <span class="question-number">5</span>
+                    <div class="question-text">الطاقة الضوئية تساعدنا على؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q5-0">
+                            <input type="radio" name="q5" value="correct">
+                            <span>الرؤية</span>
+                        </label>
+                        <label class="option" id="opt-q5-1">
+                            <input type="radio" name="q5" value="wrong">
+                            <span>الأكل</span>
+                        </label>
+                        <label class="option" id="opt-q5-2">
+                            <input type="radio" name="q5" value="wrong">
+                            <span>النوم</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 6 -->
+                <div class="question-card" id="card-q6">
+                    <span class="question-number">6</span>
+                    <div class="question-text">الطاقة الحركية تعتمد على؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q6-0">
+                            <input type="radio" name="q6" value="correct">
+                            <span>السرعة والكتلة</span>
+                        </label>
+                        <label class="option" id="opt-q6-1">
+                            <input type="radio" name="q6" value="wrong">
+                            <span>اللون</span>
+                        </label>
+                        <label class="option" id="opt-q6-2">
+                            <input type="radio" name="q6" value="wrong">
+                            <span>الشكل</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 7 -->
+                <div class="question-card" id="card-q7">
+                    <span class="question-number">7</span>
+                    <div class="question-text">الطاقة الكيميائية موجودة في؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q7-0">
+                            <input type="radio" name="q7" value="correct">
+                            <span>الغذاء</span>
+                        </label>
+                        <label class="option" id="opt-q7-1">
+                            <input type="radio" name="q7" value="wrong">
+                            <span>الهواء</span>
+                        </label>
+                        <label class="option" id="opt-q7-2">
+                            <input type="radio" name="q7" value="wrong">
+                            <span>الضوء</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 8 -->
+                <div class="question-card" id="card-q8">
+                    <span class="question-number">8</span>
+                    <div class="question-text">القانون الأساسي للطاقة؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q8-0">
+                            <input type="radio" name="q8" value="correct">
+                            <span>لا تفنى ولا تستحدث</span>
+                        </label>
+                        <label class="option" id="opt-q8-1">
+                            <input type="radio" name="q8" value="wrong">
+                            <span>تختفي</span>
+                        </label>
+                        <label class="option" id="opt-q8-2">
+                            <input type="radio" name="q8" value="wrong">
+                            <span>تزيد فقط</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 9 -->
+                <div class="question-card" id="card-q9">
+                    <span class="question-number">9</span>
+                    <div class="question-text">الشغل يحدث عند؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q9-0">
+                            <input type="radio" name="q9" value="correct">
+                            <span>قوة + حركة</span>
+                        </label>
+                        <label class="option" id="opt-q9-1">
+                            <input type="radio" name="q9" value="wrong">
+                            <span>قوة فقط</span>
+                        </label>
+                        <label class="option" id="opt-q9-2">
+                            <input type="radio" name="q9" value="wrong">
+                            <span>حركة فقط</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 10 -->
+                <div class="question-card" id="card-q10">
+                    <span class="question-number">10</span>
+                    <div class="question-text">من مصادر الطاقة المتجددة؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q10-0">
+                            <input type="radio" name="q10" value="correct">
+                            <span>الشمس</span>
+                        </label>
+                        <label class="option" id="opt-q10-1">
+                            <input type="radio" name="q10" value="wrong">
+                            <span>البترول</span>
+                        </label>
+                        <label class="option" id="opt-q10-2">
+                            <input type="radio" name="q10" value="wrong">
+                            <span>الفحم</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 11 -->
+                <div class="question-card" id="card-q11">
+                    <span class="question-number">11</span>
+                    <div class="question-text">المادة هي؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q11-0">
+                            <input type="radio" name="q11" value="correct">
+                            <span>لها كتلة وتشغل حيز</span>
+                        </label>
+                        <label class="option" id="opt-q11-1">
+                            <input type="radio" name="q11" value="wrong">
+                            <span>طاقة</span>
+                        </label>
+                        <label class="option" id="opt-q11-2">
+                            <input type="radio" name="q11" value="wrong">
+                            <span>ضوء</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 12 -->
+                <div class="question-card" id="card-q12">
+                    <span class="question-number">12</span>
+                    <div class="question-text">من حالات المادة؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q12-0">
+                            <input type="radio" name="q12" value="correct">
+                            <span>صلبة</span>
+                        </label>
+                        <label class="option" id="opt-q12-1">
+                            <input type="radio" name="q12" value="wrong">
+                            <span>كهرباء</span>
+                        </label>
+                        <label class="option" id="opt-q12-2">
+                            <input type="radio" name="q12" value="wrong">
+                            <span>طاقة</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 13 -->
+                <div class="question-card" id="card-q13">
+                    <span class="question-number">13</span>
+                    <div class="question-text">الحالة السائلة؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q13-0">
+                            <input type="radio" name="q13" value="correct">
+                            <span>شكل متغير</span>
+                        </label>
+                        <label class="option" id="opt-q13-1">
+                            <input type="radio" name="q13" value="wrong">
+                            <span>ثابت</span>
+                        </label>
+                        <label class="option" id="opt-q13-2">
+                            <input type="radio" name="q13" value="wrong">
+                            <span>لا حجم</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 14 -->
+                <div class="question-card" id="card-q14">
+                    <span class="question-number">14</span>
+                    <div class="question-text">الحالة الغازية؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q14-0">
+                            <input type="radio" name="q14" value="correct">
+                            <span>لا شكل ولا حجم ثابت</span>
+                        </label>
+                        <label class="option" id="opt-q14-1">
+                            <input type="radio" name="q14" value="wrong">
+                            <span>ثابتة</span>
+                        </label>
+                        <label class="option" id="opt-q14-2">
+                            <input type="radio" name="q14" value="wrong">
+                            <span>صلبة</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 15 -->
+                <div class="question-card" id="card-q15">
+                    <span class="question-number">15</span>
+                    <div class="question-text">الكثافة؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q15-0">
+                            <input type="radio" name="q15" value="correct">
+                            <span>كتلة/حجم</span>
+                        </label>
+                        <label class="option" id="opt-q15-1">
+                            <input type="radio" name="q15" value="wrong">
+                            <span>سرعة</span>
+                        </label>
+                        <label class="option" id="opt-q15-2">
+                            <input type="radio" name="q15" value="wrong">
+                            <span>وزن</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 16 -->
+                <div class="question-card" id="card-q16">
+                    <span class="question-number">16</span>
+                    <div class="question-text">التغير الفيزيائي؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q16-0">
+                            <input type="radio" name="q16" value="correct">
+                            <span>لا ينتج مادة جديدة</span>
+                        </label>
+                        <label class="option" id="opt-q16-1">
+                            <input type="radio" name="q16" value="wrong">
+                            <span>ينتج مادة جديدة</span>
+                        </label>
+                        <label class="option" id="opt-q16-2">
+                            <input type="radio" name="q16" value="wrong">
+                            <span>لا يحدث</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 17 -->
+                <div class="question-card" id="card-q17">
+                    <span class="question-number">17</span>
+                    <div class="question-text">التغير الكيميائي؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q17-0">
+                            <input type="radio" name="q17" value="correct">
+                            <span>ينتج مادة جديدة</span>
+                        </label>
+                        <label class="option" id="opt-q17-1">
+                            <input type="radio" name="q17" value="wrong">
+                            <span>لا ينتج</span>
+                        </label>
+                        <label class="option" id="opt-q17-2">
+                            <input type="radio" name="q17" value="wrong">
+                            <span>شكل فقط</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 18 -->
+                <div class="question-card" id="card-q18">
+                    <span class="question-number">18</span>
+                    <div class="question-text">الكائن الحي؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q18-0">
+                            <input type="radio" name="q18" value="correct">
+                            <span>يتنفس وينمو</span>
+                        </label>
+                        <label class="option" id="opt-q18-1">
+                            <input type="radio" name="q18" value="wrong">
+                            <span>لا يتحرك</span>
+                        </label>
+                        <label class="option" id="opt-q18-2">
+                            <input type="radio" name="q18" value="wrong">
+                            <span>لا يتنفس</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 19 -->
+                <div class="question-card" id="card-q19">
+                    <span class="question-number">19</span>
+                    <div class="question-text">النبات؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q19-0">
+                            <input type="radio" name="q19" value="correct">
+                            <span>يصنع غذاءه</span>
+                        </label>
+                        <label class="option" id="opt-q19-1">
+                            <input type="radio" name="q19" value="wrong">
+                            <span>يأكل</span>
+                        </label>
+                        <label class="option" id="opt-q19-2">
+                            <input type="radio" name="q19" value="wrong">
+                            <span>لا ينمو</span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Question 20 -->
+                <div class="question-card" id="card-q20">
+                    <span class="question-number">20</span>
+                    <div class="question-text">الشمس؟</div>
+                    <div class="options">
+                        <label class="option" id="opt-q20-0">
+                            <input type="radio" name="q20" value="correct">
+                            <span>مصدر طاقة</span>
+                        </label>
+                        <label class="option" id="opt-q20-1">
+                            <input type="radio" name="q20" value="wrong">
+                            <span>ماء</span>
+                        </label>
+                        <label class="option" id="opt-q20-2">
+                            <input type="radio" name="q20" value="wrong">
+                            <span>هواء</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="button-container">
+                    <button type="button" class="submit-btn" onclick="submitQuiz()">✓ إرسال الإجابات</button>
+                    <button type="button" class="back-btn" onclick="goBack()">← العودة</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function submitQuiz() {
+            let score = 0;
+            let total = 20;
+            let unanswered = false;
+
+            // Check if all questions are answered
+            for (let i = 1; i <= total; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                if (!selected) {
+                    unanswered = true;
+                    break;
+                }
+            }
+
+            if (unanswered) {
+                alert("يرجى الإجابة على جميع الأسئلة قبل الإرسال.");
+                return;
+            }
+
+            // Disable all inputs after submission
+            const inputs = document.querySelectorAll('input[type="radio"]');
+            inputs.forEach(input => input.disabled = true);
+
+            // Calculate score and show feedback
+            for (let i = 1; i <= total; i++) {
+                const selected = document.querySelector(`input[name="q${i}"]:checked`);
+                const options = document.getElementsByName(`q${i}`);
+                
+                options.forEach((opt, index) => {
+                    const parentLabel = opt.parentElement;
+                    
+                    // Highlight correct answer
+                    if (opt.value === 'correct') {
+                        parentLabel.classList.add('correct-answer');
+                        if (opt.checked) {
+                            score++;
+                            parentLabel.innerHTML += ' <span class="feedback-icon">✓</span>';
+                        } else {
+                            parentLabel.innerHTML += ' <span class="feedback-icon">(الإجابة الصحيحة)</span>';
+                        }
+                    } 
+                    // Highlight wrong selection
+                    else if (opt.checked && opt.value === 'wrong') {
+                        parentLabel.classList.add('wrong-answer');
+                        parentLabel.innerHTML += ' <span class="feedback-icon">✗</span>';
+                    }
+                });
+            }
+
+            showResults(score, total);
+        }
+
+        function showResults(score, total) {
+            const percentage = Math.round((score / total) * 100);
+            const resultsContainer = document.getElementById('resultsContainer');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const scoreDetails = document.getElementById('scoreDetails');
+            const emoji = document.getElementById('emoji');
+
+            resultsContainer.classList.add('active');
+
+            scoreDisplay.textContent = `${percentage}%`;
+            scoreDetails.innerHTML = `<strong>عدد الإجابات الصحيحة:</strong> ${score} من ${total}<br><strong>النسبة المئوية:</strong> ${percentage}%`;
+
+            if (percentage >= 80) {
+                emoji.textContent = '🎉 ممتاز!';
+            } else if (percentage >= 60) {
+                emoji.textContent = '👍 جيد جداً';
+            } else if (percentage >= 40) {
+                emoji.textContent = '📚 تحتاج للمراجعة';
+            } else {
+                emoji.textContent = '💪 حاول مرة أخرى';
+            }
+
+            // Scroll to results
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Hide submit button
+            document.querySelector('.button-container').style.display = 'none';
+        }
+
+        function goBack() {
+            window.location.href = 'prep1.html';
+        }
+    </script>
+</body>
+</html>

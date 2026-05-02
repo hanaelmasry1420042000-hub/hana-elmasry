@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الفيزياء التفاعلية - النسخة المطورة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0077b6;
+            --secondary-color: #00b4d8;
+            --accent-color: #ff9f1c;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --bg-color: #f0f9ff;
+            --text-color: #023e8a;
+            --card-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            --light-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-bottom: 50px;
+            font-size: 13px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Header */
+        .main-header {
+            text-align: center;
+            padding: 30px 0 20px;
+        }
+
+        .main-header h1 {
+            font-size: 1.6rem;
+            color: var(--primary-color);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            font-weight: 900;
+        }
+
+        .main-header p {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 10px 30px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        .btn-orange { background: linear-gradient(45deg, #ff9f1c, #ffbf69); color: white; }
+        .btn-blue { background: linear-gradient(45deg, #0077b6, #00b4d8); color: white; }
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.2); }
+
+        .test-buttons-section {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        /* Units Grid */
+        .units-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .unit-card {
+            border-radius: 15px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+        }
+
+        .unit-card:nth-child(1) { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
+        .unit-card:nth-child(2) { background: linear-gradient(135deg, #1e40af, #60a5fa); }
+        .unit-card:nth-child(3) { background: linear-gradient(135deg, #1e3a8a, #2563eb); }
+
+        .unit-card h2 {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+            padding-bottom: 8px;
+        }
+
+        .lesson-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .lesson-item:hover { background: rgba(255, 255, 255, 0.25); }
+        .lesson-item span { font-weight: 600; font-size: 0.85rem; }
+
+        /* Fullscreen Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 5000;
+            left: 0; top: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at center, #caf0f8 0%, #0077b6 100%);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.98);
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100vh;
+            position: relative;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        .close {
+            position: fixed;
+            left: 20px; top: 20px;
+            color: white;
+            font-size: 30px;
+            cursor: pointer;
+            z-index: 5001;
+            background: #ff4d4d;
+            width: 45px; height: 45px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .lesson-header {
+            background: linear-gradient(135deg, #0077b6 0%, #00b4d8 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .lesson-header h1 { font-size: 2.2rem; font-weight: 900; }
+
+        .lesson-body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            border-radius: 20px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-right: 8px solid var(--secondary-color);
+        }
+
+        .section h3 { color: var(--primary-color); margin-bottom: 15px; font-size: 1.4rem; }
+        .section p, .section ul { font-size: 1rem; color: #334155; line-height: 1.8; }
+
+        /* Activity Box */
+        .activity-box {
+            background: #fff9db;
+            border-right: 8px solid var(--accent-color);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        /* Quiz Styles */
+        .quiz-container { margin-top: 20px; }
+        .question-card {
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .question-card.correct {
+            background: #ecfdf5;
+            border: 2px solid var(--success-color);
+        }
+
+        .question-card.incorrect {
+            background: #fef2f2;
+            border: 2px solid var(--error-color);
+        }
+
+        .question-card p { font-weight: 700; margin-bottom: 10px; font-size: 0.95rem; }
+        .options { display: flex; flex-wrap: wrap; gap: 10px; }
+        .options label {
+            cursor: pointer;
+            background: white;
+            padding: 6px 15px;
+            border-radius: 15px;
+            border: 1px solid #cbd5e1;
+            font-size: 0.85rem;
+            transition: all 0.2s;
+        }
+        .options input { display: none; }
+        .options label:has(input:checked) {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .result-feedback {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .correct-badge {
+            background: #d1fae5;
+            color: #065f46;
+            border-left: 4px solid var(--success-color);
+            padding: 10px;
+        }
+
+        .incorrect-badge {
+            background: #fee2e2;
+            color: #7f1d1d;
+            border-left: 4px solid var(--error-color);
+            padding: 10px;
+        }
+
+        .check-btn {
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        footer { text-align: center; padding: 30px; color: #64748b; font-size: 0.85rem; }
+
+        @media (max-width: 768px) {
+            .main-header h1 { font-size: 2rem; }
+            .units-grid { grid-template-columns: 1fr; }
+            .lesson-header h1 { font-size: 1.8rem; }
+            .lesson-body { padding: 20px 15px; }
+        }
+    /* 1️⃣ التيار الكهربي */
+.img1 {
+    width:400px;
+    float: left;
+    margin: 10px 20px;
+    border-radius: 15px;
+    border: 3px solid #ff9800;
+    box-shadow: 0 0 15px #ff9800;
+    animation: shake 2s infinite;
+}
+
+@keyframes shake {
+    0% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+    100% { transform: translateX(0); }
+}
+
+/* 2️⃣ قانون أوم */
+.img2 {
+    width:400px;
+    float: left;
+    margin: 10px 20px;
+
+    border-radius: 15px;
+    border: 3px solid #4caf50;
+    background: #e8f5e9;
+    padding: 5px;
+}
+
+
+/* 3️⃣ المجال المغناطيسي */
+.img3 {
+    width:400px;
+    float: left;
+    margin: 10px 20px;
+
+    border-radius: 15px; /* نخليها مربعة مش دايرة */
+    border: 3px solid #9c27b0;
+
+    box-shadow: 0 0 15px rgba(156,39,176,0.4);
+
+    transition: 0.4s;
+}
+
+.img3:hover {
+    transform: scale(1.05);
+}
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* 4️⃣ الحث الكهرومغناطيسي */
+.img4 {
+    width:400px;
+    float: left;
+    margin: 10px 20px;
+    border-radius: 20px;
+    border: 3px solid #00bcd4;
+    box-shadow: 0 0 20px #00bcd4;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 10px #00bcd4; }
+    to { box-shadow: 0 0 30px #00bcd4; }
+}
+
+/* 5️⃣ التأثير الكهروضوئي */
+.img5 {
+    width:400px;
+    float: left;
+    margin: 10px 20px;
+    border-radius: 15px;
+    border: 3px solid #ffc107;
+    position: relative;
+    overflow: hidden;
+}
+
+.img5::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255,255,255,0.6), transparent);
+    animation: light 2s infinite;
+}
+
+@keyframes light {
+    from { left: -100%; }
+    to { left: 100%; }
+}
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="main-header">
+        <h1>PHYSICS</h1>
+        <p>المحتوى التعليمي التفاعلي للفيزياء</p>
+    </header>
+
+    <div class="test-buttons-section">
+        <button onclick="window.location.href='pretest.html'" class="btn btn-orange">الاختبار القبلي</button>
+    </div>
+
+    <main class="units-grid">
+        <!-- Unit 1 -->
+        <div class="unit-card">
+            <h2>الباب الأول: الكهربية</h2>
+            <div class="lesson-item" onclick="openLesson('1-1')">
+                <span>الدرس الأول: التيار الكهربي</span>
+                <small>➔</small>
+            </div>
+            <div class="lesson-item" onclick="openLesson('1-2')">
+                <span>الدرس الثاني: قانون أوم</span>
+                <small>➔</small>
+            </div>
+        </div>
+        <!-- Unit 2 -->
+        <div class="unit-card">
+            <h2>الباب الثاني: الكهرومغناطيسية</h2>
+            <div class="lesson-item" onclick="openLesson('2-1')">
+                <span>الدرس الأول: المجال المغناطيسي</span>
+                <small>➔</small>
+            </div>
+            <div class="lesson-item" onclick="openLesson('2-2')">
+                <span>الدرس الثاني: الحث الكهرومغناطيسي</span>
+                <small>➔</small>
+            </div>
+        </div>
+        <!-- Unit 3 -->
+        <div class="unit-card">
+            <h2>الباب الثالث: الفيزياء الحديثة</h2>
+            <div class="lesson-item" onclick="openLesson('3-1')">
+                <span>الدرس الأول: التأثير الكهروضوئي</span>
+                <small>➔</small>
+            </div>
+        </div>
+    </main>
+
+    <div class="test-buttons-section">
+        <button onclick="window.location.href='posttest.html'" class="btn btn-blue">الاختبار البعدي النهائي</button>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة لمنصة الفيزياء التفاعلية &copy; 2024</p>
+    </footer>
+</div>
+
+<!-- Fullscreen Lesson Modal -->
+<div id="lesson-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeLesson()">&times;</span>
+        <div id="lesson-content"></div>
+    </div>
+</div>
+
+<script>
+const lessonsData = {
+    "1-1": {
+        title: "الدرس الأول: التيار الكهربي",
+        objectives: "• تعريف التيار الكهربي<br>• التمييز بين التيار المستمر والمتردد<br>• فهم حركة الشحنات<br>• التعرف على وحدة القياس<br>• تطبيق العلاقة بين الشحنة والزمن<br>• التمييز بين الموصلات والعوازل<br>• فهم تأثير درجة الحرارة<br>• التعرف على مكونات الدائرة",
+     explanation: `
+<img src="images/التيار الكهربي.jpeg" class="img1">
+
+حركة (سريان) الشحنات الكهربية داخل الموصل مثل السلك.<br><br>
+
+<span style="color:var(--accent-color)">🔸 كيف ينشأ التيار؟</span><br>
+لازم وجود فرق جهد (بطارية مثلاً) يعمل "دفع" للإلكترونات فتتحرك.<br><br>
+
+<span style="color:var(--accent-color)">🔸 اتجاه التيار:</span><br>
+علمياً: عكس حركة الإلكترونات، لكن بنعتبره من الموجب للسالب.<br><br>
+
+<span style="color:var(--accent-color)">🔸 شدة التيار الكهربي:</span><br>
+هي كمية الشحنة التي تمر في الثانية.<br>
+📌 العلاقة: I = Q / t<br>
+🔹 I: شدة التيار (أمبير)<br>
+🔹 Q: الشحنة (كولوم)<br>
+🔹 t: الزمن (ثانية)<br><br>
+
+<span style="color:var(--accent-color)">🔸 أنواع المواد:</span><br>
+1️⃣ موصلات: تسمح بمرور التيار بسهولة (مثل: النحاس).<br>
+2️⃣ عوازل: تمنع مرور التيار (مثل: البلاستيك).<br>
+3️⃣ أشباه موصلات: توصيلها متوسط، تستخدم في الإلكترونيات (موبايلات – كمبيوتر).<br><br>
+
+<span style="color:var(--accent-color)">🔸 تأثير درجة الحرارة:</span><br>
+في الفلزات: بزيادة الحرارة ➜ تزيد المقاومة ➜ يقل التيار.<br><br>
+
+<span style="color:var(--accent-color)">🔸 أنواع التيار:</span><br>
+1️⃣ تيار مستمر (DC): اتجاه واحد (مثل البطاريات).<br>
+2️⃣ تيار متردد (AC): يغير اتجاهه باستمرار (مثل كهرباء المنازل).<br><br>
+
+<span style="color:var(--accent-color)">🔸 الدائرة الكهربية:</span><br>
+مكوناتها: بطارية + أسلاك + مصباح.<br><br>
+
+<span style="color:var(--accent-color)">🔸 أهمية التيار:</span><br>
+تشغيل الأجهزة، الإضاءة، الصناعة.
+`,
+        activityText: "نشاط تفاعلي: قم بتصنيف المواد التالية (حديد، خشب، سيليكون، فضة، جاج) إلى موصلات وعوازل وأشباه موصلات.",
+        quiz: [
+            { type: "tf", q: "النحاس يعتبر من المواد العازلة للكهرباء.", a: "false" },
+            { type: "mcq", q: "شدة التيار الكهربي تقاس بوحدة:", options: ["الفولت", "الأمبير", "الأوم"], a: "الأمبير" }
+        ]
+    },
+    "1-2": {
+        title: "الدرس الثاني: قانون أوم والمقاومة الكهربية",
+        objectives: "• فهم قانون أوم<br>• استخدام العلاقة الرياضية<br>• التعرف على المقاومة<br>• فهم العوامل المؤثرة<br>• التمييز بين التوصيل<br>• حساب المقاومة المكافئة<br>• استخدام أجهزة القياس",
+       explanation: `
+<img src="images/قانون اوم.jpeg" class="img2">
+
+<span style="color:var(--accent-color)">🔸 ما هو قانون أوم؟</span><br>
+العلاقة بين الجهد (V)، التيار (I)، والمقاومة (R).<br>
+📌 القانون: V = I × R<br><br>
+
+<span style="color:var(--accent-color)">🔸 المعنى ببساطة:</span><br>
+لما يزيد الجهد يزيد التيار. لما تزيد المقاومة يقل التيار.<br><br>
+
+<span style="color:var(--accent-color)">🔸 ما هي المقاومة؟</span><br>
+هي ممانعة المادة لمرور التيار. وحدتها: الأوم (Ω).<br><br>
+
+<span style="color:var(--accent-color)">🔸 العوامل المؤثرة في المقاومة:</span><br>
+1️⃣ طول السلك: كل ما يزيد ➜ تزيد المقاومة.<br>
+2️⃣ مساحة المقطع: كل ما تكبر ➜ تقل المقاومة.<br>
+3️⃣ نوع المادة: بعض المواد توصل أفضل من غيرها.<br><br>
+
+<span style="color:var(--accent-color)">🔸 أنواع التوصيل:</span><br>
+🔹 التوالي: المقاومات ورا بعض، المقاومة الكلية = مجموعهم، التيار ثابت.<br>
+🔹 التوازي: كل مقاومة في فرع، المقاومة الكلية أقل، الجهد ثابت.<br><br>
+
+<span style="color:var(--accent-color)">🔸 أجهزة القياس:</span><br>
+الأميتر ➜ يقيس التيار. الفولتمتر ➜ يقيس الجهد.<br><br>
+
+<span style="color:var(--accent-color)">🔸 معلومة مهمة:</span><br>
+المواد الأومية ➜ ينطبق عليها القانون. غير الأومية ➜ لا ينطبق.<br><br>
+
+<span style="color:var(--accent-color)">🔸 أهمية قانون أوم:</span><br>
+حل المسائل، تصميم الدوائر، فهم الأجهزة.
+`,
+        activityText: "نشاط تفاعلي: إذا كان لديك سلك طوله 10 متر، فماذا يحدث لمقاومته إذا قمنا بقصه ليصبح 5 متر فقط؟ ولماذا؟",
+        quiz: [
+            { type: "tf", q: "تزداد مقاومة السلك بزيادة طوله.", a: "true" },
+            { type: "mcq", q: "الجهاز المستخدم لقياس فرق الجهد هو:", options: ["الأميتر", "الفولتمتر", "الأوميتر"], a: "الفولتمتر" }
+        ]
+    },
+    "2-1": {
+        title: "الدرس الأول: المجال المغناطيسي",
+        objectives: "• تعريف المجال المغناطيسي<br>• فهم خطوط المجال<br>• التعرف على اتجاهها<br>• معرفة طرق الكشف<br>• فهم تأثير التيار<br>• إدراك الاستخدامات",
+explanation: `
+<img src="images/المجال المغناطيسي.jpeg" class="img3">
+
+<span style="color:var(--accent-color)">🔸 ما هو المجال المغناطيسي؟</span><br>
+هو منطقة حول مغناطيس أو سلك يمر به تيار يظهر فيها تأثير مغناطيسي.<br><br>
+
+<span style="color:var(--accent-color)">🔸 خطوط المجال:</span><br>
+تخرج من القطب الشمالي، تدخل القطب الجنوبي، ولا تتقاطع أبداً.<br><br>
+
+<span style="color:var(--accent-color)">🔸 كثافة الخطوط:</span><br>
+كلما زادت ➜ المجال أقوى.<br><br>
+
+<span style="color:var(--accent-color)">🔸 كيف نكشف عنه؟</span><br>
+برادة الحديد، البوصلة.<br><br>
+
+<span style="color:var(--accent-color)">🔸 المجال حول سلك:</span><br>
+يكون في شكل دوائر.<br><br>
+
+<span style="color:var(--accent-color)">🔸 المجال في ملف:</span><br>
+يشبه المغناطيس.<br><br>
+
+<span style="color:var(--accent-color)">🔸 يزداد المجال بـ:</span><br>
+زيادة التيار، زيادة عدد اللفات.<br><br>
+
+<span style="color:var(--accent-color)">🔸 تأثيره:</span><br>
+يؤثر على الشحنات المتحركة، يسبب انحرافها.<br><br>
+
+<span style="color:var(--accent-color)">🔸 تطبيقاته:</span><br>
+المحركات، المولدات، أجهزة القياس، الرنين المغناطيسي.
+`,
+        activityText: "نشاط تفاعلي: ارسم شكل خطوط المجال المغناطيسي لسلك مستقيم يمر به تيار، وحدد اتجاهها باستخدام قاعدة اليد اليمنى.",
+        quiz: [
+            { type: "tf", q: "تخرج خطوط المجال المغناطيسي من القطب الجنوبي.", a: "false" },
+            { type: "mcq", q: "تزداد قوة المجال المغناطيسي للملف بزيادة:", options: ["طول السلك", "عدد اللفات", "درجة الحرارة"], a: "عدد اللفات" }
+        ]
+    },
+    "2-2": {
+        title: "الدرس الثاني: الحث الكهرومغناطيسي",
+        objectives: "• تعريف الحث<br>• فهم قانون فاراداي<br>• تفسير قاعدة لنز<br>• تحديد اتجاه التيار<br>• التعرف على التطبيقات",
+explanation: `
+<img src="images/الحث الكهرومغناطيسي.jpeg" class="img4">
+
+<span style="color:var(--accent-color)">🔸 ما هو الحث الكهرومغناطيسي؟</span><br>
+توليد تيار كهربي نتيجة تغير المجال المغناطيسي.<br><br>
+
+<span style="color:var(--accent-color)">🔸 كيف يحدث؟</span><br>
+تحريك سلك داخل مجال أو تغيير شدة المجال.<br><br>
+
+<span style="color:var(--accent-color)">🔸 قانون فاراداي:</span><br>
+كلما زاد التغير في المجال ➜ زاد التيار.<br><br>
+
+<span style="color:var(--accent-color)">🔸 قاعدة لنز:</span><br>
+التيار الناتج يعاكس السبب (يقوم التغير).<br><br>
+
+<span style="color:var(--accent-color)">🔸 أمثلة للفهم:</span><br>
+لو قربت مغناطيس من سلك ➜ يتولد تيار.<br>
+لو ثبتت المغناطيس ➜ لا يتولد تيار.<br><br>
+
+<span style="color:var(--accent-color)">🔸 تطبيقاته:</span><br>
+المولدات، المحولات، الشواحن.<br><br>
+
+<span style="color:var(--accent-color)">🔸 أهميته:</span><br>
+أساس توليد الكهرباء ونقل الطاقة.
+`,
+        activityText: "نشاط تفاعلي: اشرح لماذا لا يتولد تيار في حلقة معدنية إذا كان المغناطيس موضوعاً بداخلها دون حركة.",
+        quiz: [
+            { type: "tf", q: "يتولد تيار مستحث عند ثبات الفيض المغناطيسي.", a: "false" },
+            { type: "mcq", q: "قاعدة لنز تستخدم لتحديد:", options: ["قيمة التيار", "اتجاه التيار", "نوع المادة"], a: "اتجاه التيار" }
+        ]
+    },
+    "3-1": {
+        title: "الدرس الأول: التأثير الكهروضوئي",
+        objectives: "• فهم الظاهرة الكهروضوئية<br>• شروط انبعاث الإلكترونات<br>• تطبيقات الخلايا الشمسية",
+     explanation: `
+<img src="images/التأثير الكهروضوئي.jpeg" class="img5">
+
+<span style="color:var(--accent-color)">🔸 ما هو التأثير الكهروضوئي؟</span><br>
+هو خروج إلكترونات من سطح معدن عند سقوط ضوء عليه.<br><br>
+
+<span style="color:var(--accent-color)">🔸 شرط حدوثه:</span><br>
+لازم يكون تردد الضوء أكبر من تردد العتبة.<br><br>
+
+<span style="color:var(--accent-color)">🔸 ملاحظة مهمة:</span><br>
+طاقة الفوتون تعتمد على التردد وليس شدة الضوء.<br><br>
+
+<span style="color:var(--accent-color)">🔸 الفكرة ببساطة:</span><br>
+لو الضوء قوي بس تردده قليل ➜ مش هيحصل خروج إلكترونات.<br>
+لكن لو التردد عالي ➜ الإلكترونات تخرج فورًا.
+` ,
+        activityText: "نشاط تفاعلي: ابحث عن 3 أجهزة في منزلك تعمل باستخدام التأثير الكهروضوئي.",
+        quiz: [
+            { type: "tf", q: "تعتمد طاقة الفوتون على شدة الضوء الساقط.", a: "false" },
+            { type: "mcq", q: "من تطبيقات التأثير الكهروضوئي:", options: ["المحرك الكهربي", "الخلايا الشمسية", "المصباح العادي"], a: "الخلايا الشمسية" }
+        ]
+    }
+};
+
+function openLesson(id) {
+    const data = lessonsData[id];
+    let quizHtml = '';
+    data.quiz.forEach((q, i) => {
+        quizHtml += `
+            <div class="question-card">
+                <p>${i + 1}. ${q.q}</p>
+                <div class="options">
+                    ${q.type === 'tf' ? `
+                        <label><input type="radio" name="lq${i}" value="true"> صح</label>
+                        <label><input type="radio" name="lq${i}" value="false"> خطأ</label>
+                    ` : q.options.map(opt => `<label><input type="radio" name="lq${i}" value="${opt}"> ${opt}</label>`).join('')}
+                </div>
+            </div>
+        `;
+    });
+
+    const content = `
+        <div class="lesson-header"><h1>${data.title}</h1></div>
+        <div class="lesson-body">
+            <div class="section"><h3>🎯 الأهداف:</h3><p>${data.objectives}</p></div>
+           <div class="section">
+    <h3>🧪 الشرح:</h3>
+    <div class="explanation-box">${data.explanation}</div>
+</div>
+            <div class="section">
+                <h3>💡 نشاط تفاعلي (أسئلة):</h3>
+                <p style="margin-bottom:15px; font-style:italic; color:#666;">${data.activityText}</p>
+                <div class="quiz-container">${quizHtml}</div>
+                <button onclick="checkLessonQuiz('${id}')" class="btn btn-orange check-btn">تحقق من الإجابة</button>
+            </div>
+        </div>
+    `;
+    document.getElementById('lesson-content').innerHTML = content;
+    document.getElementById('lesson-modal').style.display = 'block';
+    document.body.style.overflow = 'hidden';
+}
+
+function checkLessonQuiz(id) {
+    const data = lessonsData[id];
+    let correct = 0;
+    data.quiz.forEach((q, i) => {
+        const selected = document.querySelector(`input[name="lq${i}"]:checked`);
+        const questionCard = document.querySelectorAll('.question-card')[i];
+        
+        if (selected) {
+            const isCorrect = selected.value === q.a;
+            if (isCorrect) {
+                correct++;
+                questionCard.classList.add('correct');
+                const feedback = document.createElement('div');
+                feedback.className = 'result-feedback correct-badge';
+                feedback.textContent = '✓ إجابة صحيحة';
+                questionCard.appendChild(feedback);
+            } else {
+                questionCard.classList.add('incorrect');
+                const feedback = document.createElement('div');
+                feedback.className = 'result-feedback incorrect-badge';
+                feedback.textContent = '✗ إجابة خاطئة - الإجابة الصحيحة: ' + q.a;
+                questionCard.appendChild(feedback);
+            }
+        }
+    });
+    alert(`لقد أجبت على ${correct} من أصل ${data.quiz.length} بشكل صحيح!`);
+}
+
+function closeLesson() {
+    document.getElementById('lesson-modal').style.display = 'none';
+    document.body.style.overflow = 'auto';
+}
+</script>
+</body>
+</html>

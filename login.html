@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تسجيل الدخول - منصة العلوم</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    font-family: 'Segoe UI', Tahoma;
+
+    background: linear-gradient(rgba(0,77,64,0.6), rgba(0,121,107,0.6)),
+                url("images/bg.jpg");
+    background-size: cover;
+    background-position: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* الكارد */
+.login-card {
+    width: 360px;
+    padding: 40px 30px;
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+
+    border: 1px solid rgba(255,255,255,0.3);
+}
+
+/* العنوان */
+h2 {
+    color: white;
+    margin-bottom: 25px;
+}
+
+/* الانبوت */
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+
+    border: none;
+    border-radius: 12px;
+
+    background: rgba(255,255,255,0.3);
+    color: white;
+
+    outline: none;
+    transition: 0.3s;
+}
+
+input::placeholder {
+    color: rgba(255,255,255,0.7);
+}
+
+input:focus {
+    background: rgba(255,255,255,0.5);
+}
+
+/* ✨ زر احترافي */
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+
+    border: none;
+    border-radius: 40px;
+
+    background: linear-gradient(135deg, #FFE082, #FFD54F);
+    color: #1B263B;
+    font-size: 1.1em;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    position: relative;
+    overflow: hidden;
+
+    box-shadow: 0 8px 20px rgba(255, 213, 79, 0.4);
+
+    transition: all 0.3s ease;
+}
+
+/* Glow */
+button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.6),
+        transparent
+    );
+
+    transition: 0.5s;
+}
+
+/* حركة اللمعة */
+button:hover::before {
+    left: 100%;
+}
+
+/* Hover */
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(255, 213, 79, 0.6);
+}
+
+/* error */
+.error {
+    color: #ffeb3b;
+    font-size: 0.9em;
+    margin-top: 10px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-card">
+    <h2>تسجيل الدخول</h2>
+
+    <input type="email" id="email" placeholder="البريد الإلكتروني">
+    <input type="password" id="password" placeholder="كلمة المرور">
+
+    <div id="error-msg" class="error">كلمة المرور غير صحيحة</div>
+
+    <button onclick="login()">دخول</button>
+</div>
+
+<script>
+function login() {
+    const pass = document.getElementById('password').value;
+    const email = document.getElementById('email').value;
+
+    if (email && pass) {
+        window.location.href = "dashboard.html";
+    } else {
+        document.getElementById('error-msg').style.display = 'block';
+    }
+}
+</script>
+
+</body>
+</html>
